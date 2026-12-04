@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdg82mh4ljjty"]
+
+[node name="Player" type="CharacterBody2D" unique_id=58568063]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=849863881]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1325587776]
+polygon = PackedVector2Array(-10, -10, -10, 10, 10, 10, 10, -10)
