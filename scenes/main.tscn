@@ -28,3 +28,10 @@ offset_top = 38.0
 offset_right = 1042.0
 offset_bottom = 61.0
 text = "Energy:"
+
+[node name="Popup" type="Popup" parent="CanvasLayer" unique_id=348553351]
+oversampling_override = 1.0
+position = Vector2i(490, 260)
+size = Vector2i(300, 200)
+visible = true
+borderless = false
