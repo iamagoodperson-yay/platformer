@@ -22,16 +22,31 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_0wfyh")
 value = 100.0
 show_percentage = false
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=899504983]
+[node name="EnergyLabel" type="Label" parent="CanvasLayer" unique_id=899504983]
 offset_left = 984.0
 offset_top = 38.0
 offset_right = 1042.0
 offset_bottom = 61.0
 text = "Energy:"
+vertical_alignment = 1
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer" unique_id=709383475]
+offset_left = 1117.0
+offset_top = 673.0
+offset_right = 1268.0
+offset_bottom = 696.0
+text = "Press [E] to interact"
+vertical_alignment = 1
 
 [node name="Popup" type="Popup" parent="CanvasLayer" unique_id=348553351]
 oversampling_override = 1.0
 position = Vector2i(490, 260)
 size = Vector2i(300, 200)
-visible = true
 borderless = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Popup" unique_id=106262648]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

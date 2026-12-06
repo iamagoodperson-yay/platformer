@@ -28,3 +28,6 @@ func _on_stamina_timer_timeout() -> void:
 		stamina_timer.start()
 	else:
 		stamina_timer.stop()
+
+func show_popup() -> void:
+	pass

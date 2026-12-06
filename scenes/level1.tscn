@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cgwa6ybwol5sm" path="res://scripts/camera_2d.gd" id="2_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://1qahi1nv5nig" path="res://scenes/keycard_blue.tscn" id="2_ru4tf"]
 [ext_resource type="PackedScene" uid="uid://cdg82mh4ljjty" path="res://scenes/player.tscn" id="2_wwpf4"]
+[ext_resource type="PackedScene" uid="uid://dki8eyhf30rqw" path="res://scenes/note.tscn" id="4_bbk5w"]
 [ext_resource type="PackedScene" uid="uid://dap2hsaa5357f" path="res://scenes/strong_zero.tscn" id="4_dwgg1"]
 [ext_resource type="PackedScene" uid="uid://blv1xgv11a1ik" path="res://scenes/door.tscn" id="4_ejswk"]
 
@@ -120,7 +121,10 @@ scale = Vector2(0.049999997, 0.049999997)
 [node name="KeycardArea2D" parent="ItemsContainer" unique_id=2073143255 instance=ExtResource("2_ru4tf")]
 position = Vector2(1009.5, 114.99999)
 
-[node name="DoorBody2D" parent="ItemsContainer" unique_id=760111414 instance=ExtResource("4_ejswk")]
+[node name="NoteArea2D" parent="ItemsContainer" unique_id=1536185203 instance=ExtResource("4_bbk5w")]
+position = Vector2(1016, 319.5)
+
+[node name="DoorBody2D" parent="." unique_id=760111414 instance=ExtResource("4_ejswk")]
 position = Vector2(1048, 312)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=334263530]

@@ -1,7 +1,7 @@
 extends Area2D
 
-var bob_height := 5.0
-var bob_speed := 2.0
+const BOB_HEIGHT = 5.0
+var BOB_SPEED = 2.0
 var start_y: float
 
 func _ready() -> void:
@@ -9,7 +9,8 @@ func _ready() -> void:
 	start_y = position.y
 	
 func _process(_delta):
-	position.y = start_y + sin(Time.get_ticks_msec() / 1000.0 * bob_speed) * bob_height
+	var time = Time.get_ticks_msec() / 1000.0
+	position.y = start_y + sin(time * BOB_SPEED) * BOB_HEIGHT
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player'):
