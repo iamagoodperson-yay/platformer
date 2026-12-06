@@ -17,3 +17,4 @@ func _on_body_entered(body: Node2D) -> void:
 		print("Strong Zero Collected")
 		Event.activate_zero_boost()
 		queue_free()
+ 

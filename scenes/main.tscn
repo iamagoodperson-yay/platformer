@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://ct5h060w0m36m"]
 
-[ext_resource type="PackedScene" uid="uid://ctresgb781npy" path="res://scenes/level1.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dw46yr0wj2myq" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://oc4olr3cwsr3" path="res://scripts/canvas_layer.gd" id="2_0wfyh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
 bg_color = Color(0.99607843, 0.9372549, 0.24705882, 1)
 
 [node name="Main" type="Node" unique_id=1016748264]
-
-[node name="LevelRoot" parent="." unique_id=1748569691 instance=ExtResource("1_o5qli")]
+script = ExtResource("1_sugp2")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1538000438]
 script = ExtResource("2_0wfyh")

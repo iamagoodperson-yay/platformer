@@ -36,5 +36,4 @@ func exit() -> void:
 	while not exited:
 		await get_tree().physics_frame
 
-	canvas_layer.toggle_popup(false, "Debug","second level")
 	Event.curr_level += 1

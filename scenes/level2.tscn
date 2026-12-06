@@ -1,0 +1,140 @@
+[gd_scene format=4 uid="uid://x4xx37jr2tbf"]
+
+[ext_resource type="Script" uid="uid://b6hdq11bomsrj" path="res://scripts/level_2.gd" id="1_yqkch"]
+[ext_resource type="PackedScene" uid="uid://dap2hsaa5357f" path="res://scenes/strong_zero.tscn" id="2_bo4dx"]
+[ext_resource type="Script" uid="uid://dqtbwqwns3o7n" path="res://scripts/exit_area_2d.gd" id="6_ve5ok"]
+[ext_resource type="Texture2D" uid="uid://bqjwrbgnbf5tn" path="res://icon.svg" id="7_cleqw"]
+[ext_resource type="PackedScene" uid="uid://cdg82mh4ljjty" path="res://scenes/player.tscn" id="8_wvb8j"]
+[ext_resource type="Script" uid="uid://cgwa6ybwol5sm" path="res://scripts/camera_2d.gd" id="9_g8vcy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3t8h"]
+size = Vector2(32.5, 80)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wwpf4"]
+texture = ExtResource("7_cleqw")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:7/0 = 0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:7/0 = 0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_d3t8h"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_wwpf4")
+
+[node name="LevelRoot" type="Node2D" unique_id=1748569691]
+scale = Vector2(2, 2)
+script = ExtResource("1_yqkch")
+
+[node name="ItemsContainer" type="Node2D" parent="." unique_id=1343181767]
+
+[node name="ZeroArea2D" parent="ItemsContainer" unique_id=1406764737 instance=ExtResource("2_bo4dx")]
+position = Vector2(621.5, 316)
+scale = Vector2(0.049999997, 0.049999997)
+
+[node name="ExitArea2D" type="Area2D" parent="." unique_id=1960378700]
+position = Vector2(1081.5, 312)
+script = ExtResource("6_ve5ok")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea2D" unique_id=687672720]
+position = Vector2(0, -255)
+shape = SubResource("RectangleShape2D_d3t8h")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=334263530]
+tile_map_data = PackedByteArray("AAAAABYAAAAAAAcAAAAAAAAAAAAAAAAAAAABABYAAAABAAcAAAACABYAAAACAAcAAAADABYAAAADAAcAAAAEABYAAAAEAAcAAAAFABYAAAAFAAcAAAAGABYAAAAGAAcAAAAHABYAAAABAAcAAAAIABYAAAACAAcAAAAJABYAAAADAAcAAAAKABYAAAAEAAcAAAALABYAAAAFAAcAAAAMABYAAAAGAAcAAAANABYAAAABAAcAAAAOABYAAAACAAcAAAAPABYAAAADAAcAAAAQABYAAAAEAAcAAAARABYAAAAFAAcAAAASABYAAAAGAAcAAAATABYAAAABAAcAAAAUABYAAAACAAcAAAAVABYAAAADAAcAAAAWABYAAAAEAAcAAAAXABYAAAAFAAcAAAAYABYAAAAGAAcAAAAZABYAAAABAAcAAAAaABYAAAACAAcAAAAbABYAAAADAAcAAAAcABYAAAAEAAcAAAAdABYAAAAFAAcAAAAdAAAAAAAGAAAAAAAcAAAAAAAGAAAAAAAbAAAAAAAGAAAAAAAaAAAAAAAGAAAAAAAZAAAAAAAGAAAAAAAYAAAAAAAGAAAAAAAXAAAAAAAGAAAAAAAWAAAAAAAGAAAAAAAVAAAAAAAGAAAAAAAUAAAAAAAGAAAAAAATAAAAAAAGAAAAAAASAAAAAAAGAAAAAAARAAAAAAAGAAAAAAAQAAAAAAAGAAAAAAAPAAAAAAAGAAAAAAAOAAAAAAAGAAAAAAANAAAAAAAGAAAAAAAMAAAAAAAGAAAAAAALAAAAAAAGAAAAAAAKAAAAAAAGAAAAAAAJAAAAAAAGAAAAAAAIAAAAAAAGAAAAAAAHAAAAAAAGAAAAAAAGAAAAAAAGAAAAAAAFAAAAAAAGAAAAAAAEAAAAAAAGAAAAAAADAAAAAAAGAAAAAAACAAAAAAAGAAAAAAABAAAAAAAGAAAAAAAAAAEAAAAAAAQAAAAAAAIAAAAAAAQAAAAAAAMAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAUAAAAAAAQAAAAAAAYAAAAAAAQAAAAAAAcAAAAAAAQAAAAAAAgAAAAAAAQAAAAAAAkAAAAAAAQAAAAAAAoAAAAAAAQAAAAAAAsAAAAAAAQAAAAAAAwAAAAAAAQAAAAAAA0AAAAAAAQAAAAAAA4AAAAAAAQAAAAAAA8AAAAAAAQAAAAAABAAAAAAAAQAAAAAABEAAAAAAAQAAAAAABIAAAAAAAQAAAAAABMAAAAAAAQAAAAAABQAAAAAAAQAAAAAABUAAAAAAAQAAAAhAAAAAAAGAAAAAAAhABYAAAAGAAcAAAAiAAAAAAAGAAAAAAAiABYAAAABAAcAAAAjAAAAAAAGAAAAAAAjABYAAAACAAcAAAAkAAAAAAAGAAAAAAAkABYAAAADAAcAAAAlAAAAAAAGAAAAAAAlABYAAAAEAAcAAAAmAAAAAAAGAAAAAAAmABYAAAAFAAcAAAAnAAAAAAAGAAAAAAAnABYAAAAGAAcAAAAoAAAAAAAGAAAAAAAoABYAAAABAAcAAAApAAAAAAAGAAAAAAApABYAAAACAAcAAAAqAAAAAAADAAAAAAAqABYAAAACAAcAAAArAAAAAAADAAAAAAArABYAAAACAAcAAAAsAAAAAAADAAAAAAAsABYAAAACAAcAAAAtAAAAAAADAAAAAAAtABYAAAACAAcAAAAuAAAAAAADAAAAAAAuABYAAAACAAcAAAAvAAAAAAADAAAAAAAvABYAAAACAAcAAAAwAAAAAAADAAAAAAAwABYAAAACAAcAAAAxAAAAAAADAAAAAAAxABYAAAACAAcAAAAyAAAAAAADAAAAAAAyABYAAAACAAcAAAAzAAAAAAADAAAAAAAzABYAAAACAAcAAAA0AAAAAAADAAAAAAA0ABYAAAACAAcAAAA1AAAAAAADAAAAAAA1ABYAAAACAAcAAAA2AAAAAAADAAAAAAA2ABYAAAACAAcAAAA3AAAAAAADAAAAAAA3ABYAAAACAAcAAAA4AAAAAAADAAAAAAA4ABYAAAACAAcAAAA5AAAAAAADAAAAAAA5ABYAAAACAAcAAAA6AAAAAAADAAAAAAA6ABYAAAACAAcAAAA7AAAAAAADAAAAAAA7ABYAAAAEAAcAAAA8AAAAAAADAAAAAAA8ABYAAAAEAAcAAAA9AAAAAAADAAAAAAA9ABYAAAAEAAcAAAA+AAAAAAAGAAAAAAA+ABYAAAAEAAcAAAAeABYAAAAGAAcAAAAfABYAAAAGAAcAAAAgABYAAAAGAAcAAAAeAAAAAAAGAAAAAAAfAAAAAAAGAAAAAAAgAAAAAAAGAAAAAAA/ABYAAAAEAAcAAABAABYAAAAFAAcAAABBABYAAAAGAAcAAAA/AAAAAAAEAAAAAABAAAAAAAAFAAAAAABBAAAAAAAGAAAAAABCAAAAAAAHAAAAAAA=")
+tile_set = SubResource("TileSet_d3t8h")
+
+[node name="Player" parent="." unique_id=58568063 instance=ExtResource("8_wvb8j")]
+position = Vector2(60, 315.5)
+scale = Vector2(0.049999997, 0.049999997)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=519888160]
+position = Vector2(320, 188)
+script = ExtResource("9_g8vcy")
