@@ -12,7 +12,6 @@ var lead = 0.0
 var direction = 0
 var velocity = 0.0
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("left"):

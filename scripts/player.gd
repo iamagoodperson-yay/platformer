@@ -1,8 +1,15 @@
 extends CharacterBody2D
 
+@onready var stamina_timer := Timer.new()
 
 const SPEED = 250.0
 const JUMP_VELOCITY = -800.0
+
+
+var has_energy: bool:
+	get:
+		return Event.energy > 0
+var player_moving := false
 
 var time_scale := 1.0
 
@@ -10,7 +17,7 @@ func _ready():
 	add_to_group('player')
 
 func _physics_process(delta: float) -> void:
-	time_scale = 1.5 if Event.has_energy else 1.0
+	time_scale = 1.5 if has_energy else 1.0
 	
 	var local_delta = delta * time_scale
 
@@ -29,5 +36,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED * time_scale)
 	
-	Event.player_moving = velocity != Vector2(0,0)
+	player_moving = velocity != Vector2(0,0)
 	move_and_slide()
+
+func _process(delta: float) -> void:
+	var decay_rate = 10.0 if player_moving else 1.0
+	
+	if Event.energy > 0:
+		Event.energy = maxf(0.0, Event.energy - decay_rate * delta)
+	print("Energy: ", Event.energy, " | Delta: ", delta)
+
+func activate_zero_boost() -> void:
+	Event.energy = 100

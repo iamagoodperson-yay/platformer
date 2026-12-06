@@ -132,6 +132,7 @@ tile_map_data = PackedByteArray("AAAAABYAAAAAAAcAAAAAAAAAAAAAAAAAAAABABYAAAABAAc
 tile_set = SubResource("TileSet_d3t8h")
 
 [node name="Player" parent="." unique_id=58568063 instance=ExtResource("8_wvb8j")]
+unique_name_in_owner = true
 position = Vector2(60, 315.5)
 scale = Vector2(0.049999997, 0.049999997)
 

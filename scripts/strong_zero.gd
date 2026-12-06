@@ -1,5 +1,7 @@
 extends Area2D
 
+@onready var player: CharacterBody2D = %Player
+
 const BOB_HEIGHT = 5.0
 var BOB_SPEED = 2.0
 var start_y: float
@@ -15,6 +17,5 @@ func _process(_delta):
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player'):
 		print("Strong Zero Collected")
-		Event.activate_zero_boost()
+		player.activate_zero_boost()
 		queue_free()
- 

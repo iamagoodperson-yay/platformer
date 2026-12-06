@@ -122,7 +122,11 @@ script = ExtResource("1_6sh32")
 position = Vector2(621.5, 316)
 scale = Vector2(0.049999997, 0.049999997)
 
-[node name="KeycardArea2D" parent="ItemsContainer" unique_id=2073143255 instance=ExtResource("2_ru4tf")]
+[node name="ZeroArea2D2" parent="ItemsContainer" unique_id=2073143255 instance=ExtResource("4_dwgg1")]
+position = Vector2(64.5, 318)
+scale = Vector2(0.049999997, 0.049999997)
+
+[node name="KeycardArea2D" parent="ItemsContainer" unique_id=1763252652 instance=ExtResource("2_ru4tf")]
 position = Vector2(1009.5, 114.99999)
 
 [node name="NoteArea2D" parent="ItemsContainer" unique_id=1536185203 instance=ExtResource("4_bbk5w")]
@@ -132,7 +136,7 @@ position = Vector2(1016, 319.5)
 position = Vector2(1048, 312)
 
 [node name="ExitArea2D" type="Area2D" parent="." unique_id=1960378700]
-position = Vector2(1081.5, 312)
+position = Vector2(1081, 312.5)
 script = ExtResource("6_conm7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea2D" unique_id=687672720]
@@ -143,6 +147,7 @@ tile_map_data = PackedByteArray("AAAAABYAAAAAAAcAAAAAAAAAAAAAAAAAAAABABYAAAABAAc
 tile_set = SubResource("TileSet_d3t8h")
 
 [node name="Player" parent="." unique_id=58568063 instance=ExtResource("2_wwpf4")]
+unique_name_in_owner = true
 position = Vector2(60, 315.5)
 scale = Vector2(0.049999997, 0.049999997)
 
