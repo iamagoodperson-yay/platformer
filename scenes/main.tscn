@@ -1,7 +1,30 @@
 [gd_scene format=3 uid="uid://ct5h060w0m36m"]
 
 [ext_resource type="PackedScene" uid="uid://ctresgb781npy" path="res://scenes/level1.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://oc4olr3cwsr3" path="res://scripts/canvas_layer.gd" id="2_0wfyh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
+bg_color = Color(0.99607843, 0.9372549, 0.24705882, 1)
 
 [node name="Main" type="Node" unique_id=1016748264]
 
 [node name="LevelRoot" parent="." unique_id=1748569691 instance=ExtResource("1_o5qli")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1538000438]
+script = ExtResource("2_0wfyh")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=413674213]
+offset_left = 1048.0
+offset_top = 37.0
+offset_right = 1267.0
+offset_bottom = 64.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_0wfyh")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=899504983]
+offset_left = 984.0
+offset_top = 38.0
+offset_right = 1042.0
+offset_bottom = 61.0
+text = "Energy:"

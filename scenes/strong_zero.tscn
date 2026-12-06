@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dap2hsaa5357f"]
 
+[ext_resource type="Script" uid="uid://j0y2o08evd2g" path="res://scripts/strong_zero.gd" id="1_0n700"]
 [ext_resource type="Texture2D" uid="uid://lqyeg5eg1o4j" path="res://images/strong_zero.png" id="1_0op3x"]
 
-[node name="ZeroArea" type="Area2D" unique_id=2073143255]
+[node name="ZeroArea2D" type="Area2D" unique_id=2073143255]
 scale = Vector2(0.05, 0.05)
+script = ExtResource("1_0n700")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1282360096]
 polygon = PackedVector2Array(-179.99998, -409.99997, -179.99998, 409.99997, 249.99997, 409.99997, 249.99997, -409.99997)
