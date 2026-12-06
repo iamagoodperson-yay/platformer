@@ -7,10 +7,10 @@ extends CanvasLayer
 func _process(_delta: float) -> void:
 	progress_bar.value = Event.energy
 
-func toggle_popup(title: String, text: String) -> void:
-	if not popup.visible:
+func toggle_popup(toggle: bool, title: String, text: String) -> void:
+	if popup.visible and toggle:
+		popup.visible = false
+	else:
 		popup.visible = true
 		popup.title = title
 		rich_text_label.text = text
-	else:
-		popup.visible = false

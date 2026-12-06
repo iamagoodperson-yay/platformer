@@ -7,6 +7,8 @@ var has_energy := true
 var player_moving := false
 var energy_decay := 0.2 # %/10ms
 
+var curr_level = 1
+
 func _ready():
 	stamina_timer.wait_time = 0.01
 	stamina_timer.timeout.connect(_on_stamina_timer_timeout)
@@ -28,6 +30,3 @@ func _on_stamina_timer_timeout() -> void:
 		stamina_timer.start()
 	else:
 		stamina_timer.stop()
-
-func show_popup() -> void:
-	pass
