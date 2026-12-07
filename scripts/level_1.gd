@@ -21,7 +21,7 @@ func _process(_delta: float) -> void:
 	if note_proximity:
 		interact_label.visible = true
 		if Input.is_action_just_pressed("interact"):
-			canvas_layer.toggle_popup(true, "Notice","Due to security reasons, the door will be locked.\nUse your employee keycard to unlock.")
+			canvas_layer.toggle_popup(true, "Notice","Due to security reasons, the door will be locked tonight.\nUse your employee keycard to unlock.")
 	else:
 		interact_label.visible = false
 
@@ -36,4 +36,5 @@ func exit() -> void:
 	while not exited:
 		await get_tree().physics_frame
 
+	interact_label.visible = false
 	Event.curr_level += 1

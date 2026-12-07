@@ -14,4 +14,15 @@ var top:
 	get:
 		return top_dict[curr_level]
 
+var timer: SceneTreeTimer
+var time_left: float:
+	get:
+		return timer.time_left
+
 var energy := 0.0
+
+func _ready() -> void:
+	timer = get_tree().create_timer(200.0)
+
+func _on_timer_timeout() -> void:
+	pass
