@@ -1,8 +1,9 @@
 extends Node2D
 
 
-@onready var canvas_layer: CanvasLayer = $"../CanvasLayer"
-@onready var interact_label: Label = $"../CanvasLayer/InteractLabel"
+@onready var canvas_layer: CanvasLayer = $"../../CanvasLayer"
+@onready var interact_label: Label = $"../../CanvasLayer/InteractLabel"
+@onready var exit_area_2d: Area2D = $ExitArea2D
 
 var note_proximity = false
 var exited = false
@@ -12,13 +13,11 @@ var collected = {
 }
 
 func _ready() -> void:
-	exit()
 	Event.timer_timeout.connect(_on_timer_timeout)
+	exit_area_2d.exit.connect(_on_exit)
 
-func exit() -> void:
-	while not exited:
-		await get_tree().physics_frame
-
+func _on_exit() -> void:
+	interact_label.visible = false
 	Event.curr_level += 1
 
 func _on_timer_timeout() -> void:

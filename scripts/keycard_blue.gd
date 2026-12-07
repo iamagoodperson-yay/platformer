@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var level_root: Node2D = $"../.."
+signal collected(key: String)
 
 const BOB_HEIGHT = 5.0
 var BOB_SPEED = 2.0
@@ -17,5 +17,5 @@ func _process(_delta):
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player'):
 		print("Keycard Collected")
-		level_root.collected["blue"] = true
+		collected.emit("blue")
 		queue_free()

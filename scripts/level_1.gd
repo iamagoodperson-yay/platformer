@@ -2,9 +2,11 @@ extends Node2D
 
 @onready var door_sprite: Sprite2D = $ItemsContainer/DoorBody2D/Sprite2D
 @onready var door_collision: CollisionShape2D = $ItemsContainer/DoorBody2D/CollisionShape2D
+@onready var keycard_area_2d: Area2D = $ItemsContainer/KeycardArea2D
+@onready var exit_area_2d: Area2D = $ExitArea2D
 
-@onready var canvas_layer: CanvasLayer = $"../CanvasLayer"
-@onready var interact_label: Label = $"../CanvasLayer/InteractLabel"
+@onready var canvas_layer: CanvasLayer = $"../../CanvasLayer"
+@onready var interact_label: Label = $"../../CanvasLayer/InteractLabel"
 
 var note_proximity = false
 var exited = false
@@ -14,9 +16,9 @@ var collected = {
 }
 
 func _ready() -> void:
-	door()
-	exit()
 	Event.timer_timeout.connect(_on_timer_timeout)
+	keycard_area_2d.collected.connect(_on_collect)
+	exit_area_2d.exit.connect(_on_exit)
 
 func _process(_delta: float) -> void:
 	if note_proximity:
@@ -26,17 +28,12 @@ func _process(_delta: float) -> void:
 	else:
 		interact_label.visible = false
 
-func door() -> void:
-	while not collected["blue"]:
-		await get_tree().physics_frame
+func _on_collect(key: String) -> void:
+	if key == "blue":
+		door_sprite.modulate.a = 0.2
+		door_collision.queue_free()
 
-	door_sprite.modulate.a = 0.2
-	door_collision.disabled = true
-
-func exit() -> void:
-	while not exited:
-		await get_tree().physics_frame
-
+func _on_exit() -> void:
 	interact_label.visible = false
 	Event.curr_level += 1
 

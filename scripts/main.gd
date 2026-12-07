@@ -1,12 +1,14 @@
 extends Node
 
-@onready var color_rect: ColorRect = $ColorRect
-@onready var center_container: CenterContainer = $CenterContainer
+@onready var level_container: Node2D = $LevelContainer
+@onready var start_screen: CanvasLayer = $StartScreen
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
 const lvl_1_scene = preload("res://scenes/level1.tscn")
 const lvl_2_scene = preload("res://scenes/level2.tscn")
 var lvl_node: Node2D
+
+var reset = false
 
 func _ready() -> void:
 	canvas_layer.visible = false
@@ -14,37 +16,44 @@ func _ready() -> void:
 	Event.level_change.connect(_on_level_change)
 	Event.timer_timeout.connect(_on_timer_timeout)
 
+func remove_level_nodes() -> void:
+	for child in level_container.get_children():
+		child.queue_free()
+
 func _on_level_change(level: int) -> void:
+	if reset:
+		reset = false
+		return
 	match level:
 		1:
+			remove_level_nodes()
 			lvl_node = lvl_1_scene.instantiate()
-			add_child(lvl_node)
+			level_container.add_child(lvl_node)
 		2:
-			remove_child(lvl_node)
+			remove_level_nodes()
 			lvl_node = lvl_2_scene.instantiate()
-			add_child(lvl_node)
+			level_container.add_child(lvl_node)
 		3:
 			game_done()
 
 func _on_button_pressed() -> void:
-	color_rect.visible = false
-	center_container.visible = false
+	start_screen.visible = false
 	canvas_layer.visible = true
 	_on_level_change(Event.curr_level)
 	Event.on_game_start()
 
 func _on_timer_timeout() -> void:
+	remove_level_nodes()
+	reset = true
 	Event.curr_level = 1
-	remove_child(lvl_node)
-	color_rect.visible = true
+	start_screen.visible = true
 	canvas_layer.toggle_popup(false,"FAILED", "You missed the last train, and now you can't get home\nVery sad.")
-	center_container.visible = true
 	canvas_layer.visible = false
 
 func game_done() -> void:
+	remove_level_nodes()
+	reset = true
 	Event.curr_level = 1
-	remove_child(lvl_node)
-	color_rect.visible = true
+	start_screen.visible = true
 	canvas_layer.toggle_popup(false,"SUCCEED", "You catched the last train!\nVery happy.\n\n Thanks for playing!")
-	center_container.visible = true
 	canvas_layer.visible = false

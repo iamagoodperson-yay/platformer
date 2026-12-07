@@ -1,7 +1,7 @@
 Made for HackClub Terra (Week 7)
 
 # Description
-
+![Screenshot of game](/game.png?raw=true "Screenshot of game")
 A platformer where you are rushing against time to make the last train
 
 ## Features
@@ -19,7 +19,7 @@ How to: movement
 
 # Demo
 ## Run in browser through itch.io
-[]()
+[https://iamagoodperson.itch.io/salaryman-simulator](https://iamagoodperson.itch.io/salaryman-simulator)
 
 ## Run locally using Godot
 Install godot
@@ -27,5 +27,5 @@ Download this repo as a zip
 Use godot to open and expand it
 
 # Additional info
-Made with Godot
+Made with Godot  
 Baby's first platformer game
