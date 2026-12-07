@@ -13,9 +13,13 @@ var collected = {
 
 func _ready() -> void:
 	exit()
+	Event.timer_timeout.connect(_on_timer_timeout)
 
 func exit() -> void:
 	while not exited:
 		await get_tree().physics_frame
 
 	Event.curr_level += 1
+
+func _on_timer_timeout() -> void:
+	queue_free()

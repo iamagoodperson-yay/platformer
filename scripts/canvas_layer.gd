@@ -5,15 +5,17 @@ extends CanvasLayer
 @onready var popup: Popup = $Popup
 @onready var rich_text_label: RichTextLabel = $Popup/RichTextLabel
 
+func _ready() -> void:
+	popup.visible = false
+
 func _process(_delta: float) -> void:
 	progress_bar.value = Event.energy
-	var min = floori(Event.time_left/60)
-	var sec = floori(Event.time_left) % 60
-	timer_label.text = "Time Left: %d:%02d" % [min, sec]
+	timer_label.text = "Time Left: %d:%02d" % [floori(Event.time_left/60.0), floori(Event.time_left) % 60]
 
 func toggle_popup(toggle: bool, title: String, text: String) -> void:
 	if popup.visible and toggle:
 		popup.visible = false
+
 	else:
 		popup.visible = true
 		popup.title = title

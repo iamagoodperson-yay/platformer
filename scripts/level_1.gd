@@ -16,6 +16,7 @@ var collected = {
 func _ready() -> void:
 	door()
 	exit()
+	Event.timer_timeout.connect(_on_timer_timeout)
 
 func _process(_delta: float) -> void:
 	if note_proximity:
@@ -38,3 +39,6 @@ func exit() -> void:
 
 	interact_label.visible = false
 	Event.curr_level += 1
+
+func _on_timer_timeout() -> void:
+	queue_free()

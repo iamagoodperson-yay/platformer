@@ -9,6 +9,41 @@ bg_color = Color(0.99607843, 0.9372549, 0.24705882, 1)
 [node name="Main" type="Node" unique_id=1016748264]
 script = ExtResource("1_sugp2")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=703857543]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39215687, 0.39215687, 0.39215687, 0.5764706)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=496173287]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="CenterContainer" unique_id=1622826244]
+layout_mode = 2
+last_wrap_alignment = 2
+
+[node name="Label" type="Label" parent="CenterContainer/HFlowContainer" unique_id=753583042]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+text = "Depressed Salaryman 
+Running for the Last Train 
+after Working for 14 Hours 
+Straight Simulator"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/HFlowContainer" unique_id=1604808421]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Start Game
+"
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1538000438]
 script = ExtResource("2_0wfyh")
 
@@ -56,3 +91,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[connection signal="pressed" from="CenterContainer/HFlowContainer/Button" to="." method="_on_button_pressed"]

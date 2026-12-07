@@ -14,15 +14,17 @@ var top:
 	get:
 		return top_dict[curr_level]
 
+signal timer_timeout()
 var timer: SceneTreeTimer
-var time_left: float:
+var time_left: int:
 	get:
-		return timer.time_left
+		return floori(timer.time_left) + 1 if timer else 0
 
 var energy := 0.0
 
-func _ready() -> void:
-	timer = get_tree().create_timer(200.0)
+func on_game_start() -> void:
+	timer = get_tree().create_timer(120.0)
+	timer.timeout.connect(_on_timer_timeout)
 
 func _on_timer_timeout() -> void:
-	pass
+	timer_timeout.emit()
