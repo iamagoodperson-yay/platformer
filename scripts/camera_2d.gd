@@ -7,13 +7,18 @@ const KD = 15.0
 const LEADING = 200.0
 const LEFT = 32.0 * 20
 const RIGHT = 32.0 * 47
+const BOTTOM = 378.0
 
-var lead = 0.0
-var direction = 0
-var velocity = 0.0
+var lead := 0.0
+var direction := 0
+var velocity := Vector2(0.0,0.0)
+var top: float
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _ready() -> void:
+	top = Event.top
+	print(top)
+
+func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("left"):
 		direction = -1
 		lead = LEADING
@@ -22,9 +27,11 @@ func _process(delta: float) -> void:
 		lead = LEADING
 	else:
 		lead = LEADING/2
-	var error = player.global_position.x - global_position.x + direction * lead
+
+	var error = player.global_position - global_position + Vector2(direction * lead, 0.0)
 	var acceleration = KP * error - KD * velocity
-	
+
 	velocity += acceleration * delta
-	global_position.x += velocity * delta
+	global_position += velocity * delta
 	global_position.x = clamp(global_position.x, LEFT, RIGHT)
+	global_position.y = clamp(global_position.y, top, BOTTOM)

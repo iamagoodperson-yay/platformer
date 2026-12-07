@@ -44,7 +44,6 @@ func _process(delta: float) -> void:
 	
 	if Event.energy > 0:
 		Event.energy = maxf(0.0, Event.energy - decay_rate * delta)
-	print("Energy: ", Event.energy, " | Delta: ", delta)
 
 func activate_zero_boost() -> void:
 	Event.energy = 100
