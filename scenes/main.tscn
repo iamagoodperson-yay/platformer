@@ -13,19 +13,19 @@ script = ExtResource("1_sugp2")
 script = ExtResource("2_0wfyh")
 
 [node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=413674213]
-offset_left = 1048.0
-offset_top = 37.0
-offset_right = 1267.0
-offset_bottom = 64.0
+offset_left = 1045.0
+offset_top = 16.0
+offset_right = 1264.0
+offset_bottom = 43.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_0wfyh")
 value = 100.0
 show_percentage = false
 
 [node name="EnergyLabel" type="Label" parent="CanvasLayer" unique_id=899504983]
-offset_left = 984.0
-offset_top = 38.0
-offset_right = 1042.0
-offset_bottom = 61.0
+offset_left = 979.0
+offset_top = 18.0
+offset_right = 1037.0
+offset_bottom = 41.0
 text = "Energy:"
 vertical_alignment = 1
 
@@ -36,6 +36,13 @@ offset_right = 1268.0
 offset_bottom = 696.0
 text = "Press [E] to interact"
 vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=862422563]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 167.0
+offset_bottom = 39.0
+text = "Time Left: X min X s"
 
 [node name="Popup" type="Popup" parent="CanvasLayer" unique_id=348553351]
 oversampling_override = 1.0

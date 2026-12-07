@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://n6paqu1sxhai" path="res://images/player.png" id="2_g2els"]
 
 [node name="Player" type="CharacterBody2D" unique_id=58568063]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.05, 0.05)
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=849863881]

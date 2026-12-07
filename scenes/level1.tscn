@@ -119,7 +119,7 @@ script = ExtResource("1_6sh32")
 [node name="ItemsContainer" type="Node2D" parent="." unique_id=1343181767]
 
 [node name="ZeroArea2D" parent="ItemsContainer" unique_id=1406764737 instance=ExtResource("4_dwgg1")]
-position = Vector2(621.5, 316)
+position = Vector2(157, 316.5)
 scale = Vector2(0.049999997, 0.049999997)
 
 [node name="KeycardArea2D" parent="ItemsContainer" unique_id=1763252652 instance=ExtResource("2_ru4tf")]
@@ -144,9 +144,8 @@ tile_set = SubResource("TileSet_d3t8h")
 
 [node name="Player" parent="." unique_id=58568063 instance=ExtResource("2_wwpf4")]
 unique_name_in_owner = true
-position = Vector2(60, 315.5)
-scale = Vector2(0.049999997, 0.049999997)
+position = Vector2(708.46, 318.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=519888160]
-position = Vector2(320, 188)
+position = Vector2(709, 188)
 script = ExtResource("2_m7ahb")
