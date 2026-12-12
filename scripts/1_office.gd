@@ -35,7 +35,7 @@ func _on_collect(key: String) -> void:
 
 func _on_exit() -> void:
 	interact_label.visible = false
-	Event.area_state[1].spawn.x = 1030.0
+	Event.area_state[1].spawn.x = 678.0
 	Event.curr_level += 1
 
 func _on_timer_timeout() -> void:

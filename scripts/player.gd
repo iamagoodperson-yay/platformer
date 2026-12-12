@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 	player_moving = velocity != Vector2(0,0)
 	sprite_2d.flip_h = facing_left
 	move_and_slide()
+	position.y = min(position.y, 340.0)
 
 func _process(delta: float) -> void:
 	var decay_rate = 10.0 if player_moving else 1.0

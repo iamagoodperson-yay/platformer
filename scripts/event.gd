@@ -16,7 +16,7 @@ var area_name: String:
 				return ""
 
 var camera_top_dict = {
-	1: 264.0,
+	1: -100.0,
 	2: -56.0
 }
 var camera_top:
@@ -32,7 +32,7 @@ var time_left: int:
 var energy := 0.0
 var area_state = {
 	1: {
-		"spawn": Vector2(708.0,318.0),
+		"spawn": Vector2(356.0,318.0),
 		"blue_keycard": false,
 	},
 	2: {
