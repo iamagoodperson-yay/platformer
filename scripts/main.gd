@@ -4,8 +4,8 @@ extends Node
 @onready var start_screen: CanvasLayer = $StartScreen
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
-const lvl_1_scene = preload("res://scenes/level1.tscn")
-const lvl_2_scene = preload("res://scenes/level2.tscn")
+const office_scene = preload("res://scenes/office.tscn")
+const street_scene = preload("res://scenes/street.tscn")
 var lvl_node: Node2D
 
 var reset = false
@@ -27,14 +27,14 @@ func _on_level_change(level: int) -> void:
 	match level:
 		1:
 			remove_level_nodes()
-			lvl_node = lvl_1_scene.instantiate()
+			lvl_node = office_scene.instantiate()
 			level_container.add_child(lvl_node)
 		2:
 			remove_level_nodes()
-			lvl_node = lvl_2_scene.instantiate()
+			lvl_node = street_scene.instantiate()
 			level_container.add_child(lvl_node)
 		3:
-			game_done()
+			game_done()  
 
 func _on_button_pressed() -> void:
 	start_screen.visible = false

@@ -15,7 +15,8 @@ var velocity := Vector2(0.0,0.0)
 var top: float
 
 func _ready() -> void:
-	top = Event.top
+	position = Event.area_state[Event.curr_level].spawn
+	top = Event.camera_top
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("left"):

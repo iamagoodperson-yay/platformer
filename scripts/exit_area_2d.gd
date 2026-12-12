@@ -1,6 +1,5 @@
 extends Area2D
 
-@onready var level_root: Node2D = $".."
 signal exit()
 
 func _ready() -> void:

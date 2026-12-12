@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var stamina_timer := Timer.new()
 
 const SPEED = 250.0
@@ -11,9 +12,11 @@ var has_energy: bool:
 		return Event.energy > 0
 var player_moving := false
 
+var facing_left := false
 var time_scale := 1.0
 
 func _ready():
+	position = Event.area_state[Event.curr_level].spawn
 	add_to_group('player')
 
 func _physics_process(delta: float) -> void:
@@ -33,10 +36,12 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED * time_scale
+		facing_left = direction < 0.0
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED * time_scale)
 	
 	player_moving = velocity != Vector2(0,0)
+	sprite_2d.flip_h = facing_left
 	move_and_slide()
 
 func _process(delta: float) -> void:

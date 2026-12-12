@@ -11,30 +11,31 @@ extends Node2D
 var note_proximity = false
 var exited = false
 
-var collected = {
-	"blue": false
-}
-
 func _ready() -> void:
+	if Event.area_state[1].blue_keycard:
+		_on_collect("blue")
+
 	Event.timer_timeout.connect(_on_timer_timeout)
 	keycard_area_2d.collected.connect(_on_collect)
 	exit_area_2d.exit.connect(_on_exit)
 
 func _process(_delta: float) -> void:
 	if note_proximity:
-		interact_label.visible = true
+		canvas_layer.toggle_interact("Press [E] to open note")
 		if Input.is_action_just_pressed("interact"):
 			canvas_layer.toggle_popup(true, "Notice","Due to security reasons, the door will be locked tonight.\nUse your employee keycard to unlock.")
 	else:
-		interact_label.visible = false
+		canvas_layer.toggle_interact("")
 
 func _on_collect(key: String) -> void:
 	if key == "blue":
 		door_sprite.modulate.a = 0.2
+		Event.area_state[1].blue_keycard = true
 		door_collision.queue_free()
 
 func _on_exit() -> void:
 	interact_label.visible = false
+	Event.area_state[1].spawn.x = 1030.0
 	Event.curr_level += 1
 
 func _on_timer_timeout() -> void:

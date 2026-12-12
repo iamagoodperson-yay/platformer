@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://ctresgb781npy"]
 
-[ext_resource type="Script" uid="uid://c8enbh8ldfxi6" path="res://scripts/level_1.gd" id="1_6sh32"]
 [ext_resource type="Texture2D" uid="uid://bqjwrbgnbf5tn" path="res://icon.svg" id="1_g2h75"]
+[ext_resource type="Script" uid="uid://c8enbh8ldfxi6" path="res://scripts/1_office.gd" id="1_gdafm"]
 [ext_resource type="Script" uid="uid://cgwa6ybwol5sm" path="res://scripts/camera_2d.gd" id="2_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://1qahi1nv5nig" path="res://scenes/keycard_blue.tscn" id="2_ru4tf"]
 [ext_resource type="PackedScene" uid="uid://cdg82mh4ljjty" path="res://scenes/player.tscn" id="2_wwpf4"]
@@ -114,7 +114,7 @@ sources/0 = SubResource("TileSetAtlasSource_wwpf4")
 
 [node name="LevelRoot" type="Node2D" unique_id=1748569691]
 scale = Vector2(2, 2)
-script = ExtResource("1_6sh32")
+script = ExtResource("1_gdafm")
 
 [node name="ItemsContainer" type="Node2D" parent="." unique_id=1343181767]
 
@@ -144,8 +144,7 @@ tile_set = SubResource("TileSet_d3t8h")
 
 [node name="Player" parent="." unique_id=58568063 instance=ExtResource("2_wwpf4")]
 unique_name_in_owner = true
-position = Vector2(708.46, 318.5)
+position = Vector2(708, 318)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=519888160]
-position = Vector2(709, 188)
 script = ExtResource("2_m7ahb")

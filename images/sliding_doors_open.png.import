@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwhq8304qtmq5"
-path="res://.godot/imported/door.png-e72a9147df1a5acfd78616a19e1745ae.ctex"
+uid="uid://crgvwvrn2rd0x"
+path="res://.godot/imported/sliding_doors_open.png-79a038ebf41b29362f30aed8d74a6760.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/door.png"
-dest_files=["res://.godot/imported/door.png-e72a9147df1a5acfd78616a19e1745ae.ctex"]
+source_file="res://images/sliding_doors_open.png"
+dest_files=["res://.godot/imported/sliding_doors_open.png-79a038ebf41b29362f30aed8d74a6760.ctex"]
 
 [params]
 
