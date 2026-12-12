@@ -104,7 +104,7 @@ offset_left = 16.0
 offset_top = 42.0
 offset_right = 167.0
 offset_bottom = 65.0
-text = "Time Left: X min X s"
+text = "Train leaves in X:XX"
 
 [node name="Popup" type="Popup" parent="CanvasLayer" unique_id=348553351]
 oversampling_override = 1.0

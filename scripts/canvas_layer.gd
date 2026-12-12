@@ -13,7 +13,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	progress_bar.value = Event.energy
 	area_label.text = Event.area_name
-	timer_label.text = "Time Left: %d:%02d" % [floori(Event.time_left/60.0), floori(Event.time_left) % 60]
+	timer_label.text = "Train leaves in %d:%02d" % [floori(Event.time_left/60.0), floori(Event.time_left) % 60]
 
 func toggle_popup(toggle: bool, title: String, text: String) -> void:
 	if popup.visible and toggle:
