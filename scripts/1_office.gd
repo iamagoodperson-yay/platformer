@@ -8,10 +8,11 @@ extends Node2D
 @onready var canvas_layer: CanvasLayer = $"../../CanvasLayer"
 @onready var interact_label: Label = $"../../CanvasLayer/InteractLabel"
 
-var note_proximity = false
-var roster_proximity = false
-var locker_proximity = false
-var exited = false
+var note_proximity := false
+var roster_proximity := false
+var locker_proximity := false
+var door_proximity := false
+#var exited = false
 
 func _ready() -> void:
 	door.unlock.connect(_on_unlock)
@@ -29,12 +30,17 @@ func _process(_delta: float) -> void:
 			canvas_layer.toggle_popup(true, "Employee Roster","[img width=600]res://images/employee_roster.png[/img]", 2.0)
 	elif locker_proximity:
 		canvas_layer.toggle_interact("Press [E] to get keycard")
+	elif door_proximity:
+		canvas_layer.toggle_interact("Press [E] to swipe keycard")
 	else:
 		canvas_layer.toggle_interact("")
 
-func _on_unlock() -> void:
-	door_sprite.modulate.a = 0.2
-	door_collision.queue_free()
+func _on_unlock(success: bool) -> void:
+	if success:
+		door_sprite.modulate.a = 0.2
+		door_collision.queue_free()
+	else:
+		canvas_layer.toggle_popup(true, "ERROR","Not your keycard, use your own keycard to unlock.")
 
 func _on_exit() -> void:
 	interact_label.visible = false

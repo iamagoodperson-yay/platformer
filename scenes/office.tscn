@@ -11,8 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://xiw6ipytxxbf" path="res://scenes/locker.tscn" id="5_o23kw"]
 [ext_resource type="Script" uid="uid://dqtbwqwns3o7n" path="res://scripts/exit_area_2d.gd" id="6_conm7"]
 [ext_resource type="PackedScene" uid="uid://82f7iyhvb6xt" path="res://scenes/moving_platform.tscn" id="6_in4ui"]
+[ext_resource type="Script" uid="uid://dnuep8sk1tpwd" path="res://scripts/lift_area_2d.gd" id="8_o23kw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hp5e"]
+size = Vector2(127.625, 119.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3t8h"]
 size = Vector2(32.5, 80)
@@ -189,11 +191,13 @@ text = "3"
 [node name="PlatformsContainer" type="Node2D" parent="." unique_id=1619115011]
 
 [node name="PlatformBody2D" parent="PlatformsContainer" unique_id=608016200 instance=ExtResource("6_in4ui")]
-position = Vector2(80, -128)
-offset = Vector2(0, -480)
+position = Vector2(80, 352)
+offset = Vector2(0, 480)
+immediate_start = false
 
 [node name="Area2D" type="Area2D" parent="PlatformsContainer" unique_id=179882731]
-position = Vector2(-1, 0.5)
+position = Vector2(80, 260)
+script = ExtResource("8_o23kw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformsContainer/Area2D" unique_id=174462628]
 shape = SubResource("RectangleShape2D_4hp5e")

@@ -1,12 +1,18 @@
 extends Node
 
-@export var offset = Vector2(512, 0)
-@export var duration = 8.0
+@export var offset := Vector2(512, 0)
+@export var duration := 8.0
+@export var immediate_start := true:
+	set(value):
+		immediate_start = value
+		if immediate_start:
+			start_tween()
 
 @onready var animatable: AnimatableBody2D = $AnimatableBody2D
 
 func _ready():
-	start_tween()
+	if immediate_start:
+		start_tween()
 
 func start_tween():
 	var start_pos = animatable.position

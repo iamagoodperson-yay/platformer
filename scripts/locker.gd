@@ -4,12 +4,14 @@ extends Area2D
 @export var locker_code: int = 000
 
 var player_inside := false
+var code: String
 var obj: Dictionary
 
 func _ready() -> void:
+	code = "k_%s" % str(locker_code)
 	obj = {
-		"source":"res://images/keycard_blue.png",
-		"code":"k_%s" % str(locker_code)
+		"source": "res://images/keycard_blue.png",
+		"code": code
 	}
 	$Label.text = str(locker_code)
 	
@@ -27,8 +29,8 @@ func _on_body_exited(_body: Node2D) -> void:
 
 func _input(event: InputEvent) -> void:
 	if player_inside and event.is_action_pressed("interact"):
-		if Event.inventory == obj:
+		if Event.inventory.get("code") == code:
 			Event.inventory = {}
 		else:
-			print("Got keycard %s" % str(locker_code))
+			print("Got keycard %s" % code)
 			Event.inventory = obj

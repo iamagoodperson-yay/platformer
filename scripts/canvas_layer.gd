@@ -13,6 +13,10 @@ extends CanvasLayer
 const WIDTH = 300
 const HEIGHT = 200
 var bg = StyleBoxFlat.new()
+var tween: Tween
+
+var animation_state := 0
+var animation_timer := 0.0
 
 func _ready() -> void:
 	popup.visible = false
@@ -22,7 +26,7 @@ func _ready() -> void:
 	Event.level_change.connect(_on_level_change)
 	Event.inventory_change.connect(_on_inventory_change)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	progress_bar.value = Event.energy
 	if Event.energy <= 0.0 and Input.is_action_pressed("sprint"):
 		bg.bg_color = Color("f00")
@@ -30,6 +34,23 @@ func _process(_delta: float) -> void:
 		bg.bg_color = Color("999")
 	area_label.text = Event.area_name
 	timer_label.text = "Train leaves in %d:%02d" % [floori(Event.time_left/60.0), floori(Event.time_left) % 60]
+	
+	animation_timer += delta
+	match animation_state:
+		1:
+			enter_label.modulate.a = minf(animation_timer / 1.0, 1.0)
+			if animation_timer >= 1.0:
+				animation_timer = 0.0
+				animation_state = 2
+		2:
+			if animation_timer >= 2.0:
+				animation_timer = 0.0
+				animation_state = 3
+		3:
+			enter_label.modulate.a = 1.0 - minf(animation_timer / 1.0, 1.0)
+			if animation_timer >= 1.0:
+				enter_label.visible = false
+				animation_state = 0
 
 func toggle_popup(toggle: bool, title: String, text: String, dimension_scale: float = 1.0) -> void:
 	if popup.visible and toggle:
@@ -52,17 +73,8 @@ func _on_level_change(_lvl: int) -> void:
 	enter_label.modulate.a = 0.0
 	enter_label.visible = true
 
-	var tween = create_tween()
-	tween.tween_property(enter_label, "modulate:a", 1.0, 1.0)
-
-	await tween.finished
-	await get_tree().create_timer(2.0).timeout
-
-	tween = create_tween()
-	tween.tween_property(enter_label, "modulate:a", 0.0, 1.0)
-	
-	await tween.finished
-	enter_label.visible = false
+	animation_timer = 0.0
+	animation_state = 1
 
 func _on_inventory_change() -> void:
 	if Event.inventory == {}:
