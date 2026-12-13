@@ -9,6 +9,7 @@ extends Node2D
 @onready var interact_label: Label = $"../../CanvasLayer/InteractLabel"
 
 var note_proximity = false
+var roster_proximity = false
 var exited = false
 
 func _ready() -> void:
@@ -24,6 +25,10 @@ func _process(_delta: float) -> void:
 		canvas_layer.toggle_interact("Press [E] to open note")
 		if Input.is_action_just_pressed("interact"):
 			canvas_layer.toggle_popup(true, "Notice","Due to security reasons, the door will be locked tonight.\nUse your employee keycard to unlock.")
+	elif roster_proximity:
+		canvas_layer.toggle_interact("Press [E] to open employee roster")
+		if Input.is_action_just_pressed("interact"):
+			canvas_layer.toggle_popup(true, "Employee Roster","[img width=600]res://images/employee_roster.png[/img]", 2.0)
 	else:
 		canvas_layer.toggle_interact("")
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://blp4civ73g4go"]
+
+[ext_resource type="Script" uid="uid://n05chh3hli7s" path="res://scripts/roster.gd" id="1_a4gmj"]
+[ext_resource type="Texture2D" uid="uid://docuv1o5u7x4s" path="res://images/employee_roster.png" id="2_uwwfa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3t8h"]
+size = Vector2(3480.0034, 1280.0012)
+
+[node name="RosterArea2D" type="Area2D" unique_id=2073143255]
+scale = Vector2(0.025, 0.025)
+script = ExtResource("1_a4gmj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1567606872]
+shape = SubResource("RectangleShape2D_d3t8h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1479496568]
+texture = ExtResource("2_uwwfa")
