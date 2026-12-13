@@ -37,6 +37,7 @@ func _on_level_change(level: int) -> void:
 			game_done()  
 
 func _on_button_pressed() -> void:
+	Event.curr_level = 1
 	start_screen.visible = false
 	canvas_layer.visible = true
 	_on_level_change(Event.curr_level)

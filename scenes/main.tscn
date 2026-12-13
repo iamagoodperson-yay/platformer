@@ -7,11 +7,9 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
 bg_color = Color(0.99607843, 0.9372549, 0.24705882, 1)
 
-[sub_resource type="FontVariation" id="FontVariation_tbgi4"]
-variation_embolden = 1.0
-
-[sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
-font = SubResource("FontVariation_tbgi4")
+[sub_resource type="LabelSettings" id="LabelSettings_jyhfs"]
+font_size = 18
+outline_size = 1
 
 [node name="Main" type="Node" unique_id=1016748264]
 script = ExtResource("1_sugp2")
@@ -92,12 +90,12 @@ text = "Press [E] to interact"
 horizontal_alignment = 2
 
 [node name="AreaLabel" type="Label" parent="CanvasLayer" unique_id=862422563]
-offset_left = 16.0
+offset_left = 18.0
 offset_top = 16.0
-offset_right = 167.0
+offset_right = 169.0
 offset_bottom = 39.0
 text = "XXXXXXX"
-label_settings = SubResource("LabelSettings_sugp2")
+label_settings = SubResource("LabelSettings_jyhfs")
 
 [node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=1100044464]
 offset_left = 16.0
@@ -106,11 +104,21 @@ offset_right = 167.0
 offset_bottom = 65.0
 text = "Train leaves in X:XX"
 
+[node name="EnterLabel" type="Label" parent="CanvasLayer" unique_id=1691939470]
+offset_left = 540.0
+offset_top = 329.0
+offset_right = 740.0
+offset_bottom = 371.0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 30
+text = "OFFICE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Popup" type="Popup" parent="CanvasLayer" unique_id=348553351]
 oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(300, 200)
-visible = true
 borderless = false
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Popup" unique_id=106262648]

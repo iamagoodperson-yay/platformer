@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://dqtbwqwns3o7n" path="res://scripts/exit_area_2d.gd" id="6_conm7"]
 [ext_resource type="PackedScene" uid="uid://82f7iyhvb6xt" path="res://scenes/moving_platform.tscn" id="6_in4ui"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hp5e"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3t8h"]
 size = Vector2(32.5, 80)
 
@@ -173,6 +175,11 @@ text = "3"
 [node name="PlatformBody2D" parent="PlatformsContainer" unique_id=608016200 instance=ExtResource("6_in4ui")]
 position = Vector2(80, 352)
 offset = Vector2(0, 400)
+
+[node name="Area2D" type="Area2D" parent="PlatformsContainer" unique_id=179882731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformsContainer/Area2D" unique_id=174462628]
+shape = SubResource("RectangleShape2D_4hp5e")
 
 [node name="ExitArea2D" type="Area2D" parent="." unique_id=1960378700]
 position = Vector2(728, 313.5)

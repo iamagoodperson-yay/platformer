@@ -1,7 +1,7 @@
 extends Node
 
 signal level_change(level: int)
-var curr_level := 1:
+var curr_level := 0:
 	set(value):
 		curr_level = value
 		level_change.emit(curr_level)
