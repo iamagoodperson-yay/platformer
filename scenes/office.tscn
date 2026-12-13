@@ -124,6 +124,40 @@ script = ExtResource("1_gdafm")
 
 [node name="ItemsContainer" type="Node2D" parent="." unique_id=1343181767]
 
+[node name="LockersContainer" type="Node2D" parent="ItemsContainer" unique_id=2120228651]
+
+[node name="LockerArea2D" parent="ItemsContainer/LockersContainer" unique_id=494770126 instance=ExtResource("5_o23kw")]
+position = Vector2(558, -62.5)
+locker_code = 204
+
+[node name="LockerArea2D2" parent="ItemsContainer/LockersContainer" unique_id=478675428 instance=ExtResource("5_o23kw")]
+position = Vector2(396, -208.5)
+locker_code = 302
+
+[node name="LockerArea2D5" parent="ItemsContainer/LockersContainer" unique_id=2073143255 instance=ExtResource("5_o23kw")]
+position = Vector2(396, -63)
+locker_code = 202
+
+[node name="LockerArea2D3" parent="ItemsContainer/LockersContainer" unique_id=960255691 instance=ExtResource("5_o23kw")]
+position = Vector2(311, -208.5)
+locker_code = 301
+
+[node name="LockerArea2D6" parent="ItemsContainer/LockersContainer" unique_id=1279265390 instance=ExtResource("5_o23kw")]
+position = Vector2(558, -208.5)
+locker_code = 304
+
+[node name="LockerArea2D7" parent="ItemsContainer/LockersContainer" unique_id=1580916731 instance=ExtResource("5_o23kw")]
+position = Vector2(473, -208.5)
+locker_code = 303
+
+[node name="LockerArea2D8" parent="ItemsContainer/LockersContainer" unique_id=1873576045 instance=ExtResource("5_o23kw")]
+position = Vector2(474, -62.5)
+locker_code = 203
+
+[node name="LockerArea2D4" parent="ItemsContainer/LockersContainer" unique_id=586883627 instance=ExtResource("5_o23kw")]
+position = Vector2(311, -62.5)
+locker_code = 201
+
 [node name="ZeroArea2D" parent="ItemsContainer" unique_id=1406764737 instance=ExtResource("4_dwgg1")]
 position = Vector2(218, 96)
 scale = Vector2(0.049999997, 0.049999997)
@@ -131,20 +165,8 @@ scale = Vector2(0.049999997, 0.049999997)
 [node name="NoteArea2D" parent="ItemsContainer" unique_id=1536185203 instance=ExtResource("4_bbk5w")]
 position = Vector2(594, 328.5)
 
-[node name="RosterArea2D" parent="ItemsContainer" unique_id=2073143255 instance=ExtResource("5_6hbky")]
+[node name="RosterArea2D" parent="ItemsContainer" unique_id=938787939 instance=ExtResource("5_6hbky")]
 position = Vector2(636, 95)
-
-[node name="LockerArea2D" parent="ItemsContainer" unique_id=494770126 instance=ExtResource("5_o23kw")]
-position = Vector2(556.5, -62.5)
-locker_code = 204
-
-[node name="LockerArea2D2" parent="ItemsContainer" unique_id=478675428 instance=ExtResource("5_o23kw")]
-position = Vector2(396, -208.5)
-locker_code = 302
-
-[node name="LockerArea2D3" parent="ItemsContainer" unique_id=960255691 instance=ExtResource("5_o23kw")]
-position = Vector2(311, -208.5)
-locker_code = 301
 
 [node name="DoorArea2D" parent="ItemsContainer" unique_id=760111414 instance=ExtResource("4_ejswk")]
 position = Vector2(696, 313.5)

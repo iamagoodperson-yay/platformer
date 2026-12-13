@@ -90,6 +90,6 @@ func _on_inventory_img_gui_input(event: InputEvent) -> void:
 				toggle_popup(
 					false, 
 					"Inventory", 
-					"[img width=300]%s[/img]\n\n[b]%s[/b]\nCode: %s" % [Event.inventory["source"], Event.inv_type, Event.inv_code], 
+					"[img width=300]%s[/img]\n\n%s\nCode: %s" % [Event.inventory["source"], Event.inv_type, Event.inv_code], 
 					1.5
 				)

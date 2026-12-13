@@ -39,7 +39,7 @@ func _on_unlock(success: bool) -> void:
 		door_sprite.modulate.a = 0.2
 		door_collision.queue_free()
 	else:
-		canvas_layer.toggle_popup("ERROR","Not your keycard, use your own keycard to unlock.")
+		canvas_layer.toggle_popup(false, "ERROR","Not your keycard, use your own keycard to unlock.")
 
 func _on_exit() -> void:
 	interact_label.visible = false
