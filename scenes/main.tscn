@@ -151,3 +151,4 @@ bbcode_enabled = true
 
 [connection signal="pressed" from="StartScreen/CenterContainer/HFlowContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/DebugButton" to="CanvasLayer/DebugButton" method="_on_pressed"]
+[connection signal="gui_input" from="CanvasLayer/Inventory/RichTextLabel" to="CanvasLayer" method="_on_inventory_img_gui_input"]

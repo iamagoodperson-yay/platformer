@@ -52,8 +52,8 @@ func _process(delta: float) -> void:
 				enter_label.visible = false
 				animation_state = 0
 
-func toggle_popup(toggle: bool, title: String, text: String, dimension_scale: float = 1.0) -> void:
-	if popup.visible and toggle:
+func toggle_popup(toggleable: bool, title: String, text: String, dimension_scale: float = 1.0) -> void:
+	if popup.visible and toggleable:
 		popup.visible = false
 	else:
 		popup.size = Vector2(WIDTH * dimension_scale, HEIGHT * dimension_scale)
@@ -82,3 +82,14 @@ func _on_inventory_change() -> void:
 	else:
 		inventory.visible = true
 		item_img.text = "[img width=48]%s[/img]" % Event.inventory["source"]
+
+func _on_inventory_img_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.is_pressed():
+			if event.button_index == 1:
+				toggle_popup(
+					false, 
+					"Inventory", 
+					"[img width=300]%s[/img]\n\n[b]%s[/b]\nCode: %s" % [Event.inventory["source"], Event.inv_type, Event.inv_code], 
+					1.5
+				)

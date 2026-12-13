@@ -45,7 +45,24 @@ var inventory: Dictionary:
 		inventory = value
 		inventory_change.emit()
 # format: { "source":"[img]link_to_img[/img]", "code":"X_XXX" }
-# code: k_ is keycard, t_ ticket
+var inv_type: String:
+	get:
+		if inventory:
+			match inventory.get("code", "")[0]:
+				"k":
+					return "Keycard"
+				"t":
+					return "Ticket"
+				_:
+					return ""
+		else:
+			return ""
+var inv_code: String:
+	get:
+		if inventory:
+			return inventory.get("code", "").substr(2)
+		else:
+			return ""
 
 func on_game_start() -> void:
 	timer = get_tree().create_timer(120.0)

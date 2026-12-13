@@ -6,7 +6,6 @@ extends Node2D
 @onready var exit_area_2d: Area2D = $ExitArea2D
 
 var enter_proximity = false
-var exited = false
 
 func _ready() -> void:
 	Event.timer_timeout.connect(_on_timer_timeout)
