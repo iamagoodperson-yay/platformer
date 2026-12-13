@@ -3,12 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://bqjwrbgnbf5tn" path="res://icon.svg" id="1_g2h75"]
 [ext_resource type="Script" uid="uid://c8enbh8ldfxi6" path="res://scripts/1_office.gd" id="1_gdafm"]
 [ext_resource type="Script" uid="uid://cgwa6ybwol5sm" path="res://scripts/camera_2d.gd" id="2_m7ahb"]
-[ext_resource type="PackedScene" uid="uid://1qahi1nv5nig" path="res://scenes/keycard_blue.tscn" id="2_ru4tf"]
 [ext_resource type="PackedScene" uid="uid://cdg82mh4ljjty" path="res://scenes/player.tscn" id="2_wwpf4"]
 [ext_resource type="PackedScene" uid="uid://dki8eyhf30rqw" path="res://scenes/note.tscn" id="4_bbk5w"]
 [ext_resource type="PackedScene" uid="uid://dap2hsaa5357f" path="res://scenes/strong_zero.tscn" id="4_dwgg1"]
 [ext_resource type="PackedScene" uid="uid://blv1xgv11a1ik" path="res://scenes/door.tscn" id="4_ejswk"]
 [ext_resource type="PackedScene" uid="uid://blp4civ73g4go" path="res://scenes/roster.tscn" id="5_6hbky"]
+[ext_resource type="PackedScene" uid="uid://xiw6ipytxxbf" path="res://scenes/locker.tscn" id="5_o23kw"]
 [ext_resource type="Script" uid="uid://dqtbwqwns3o7n" path="res://scripts/exit_area_2d.gd" id="6_conm7"]
 [ext_resource type="PackedScene" uid="uid://82f7iyhvb6xt" path="res://scenes/moving_platform.tscn" id="6_in4ui"]
 
@@ -126,57 +126,74 @@ script = ExtResource("1_gdafm")
 position = Vector2(218, 96)
 scale = Vector2(0.049999997, 0.049999997)
 
-[node name="KeycardArea2D" parent="ItemsContainer" unique_id=1763252652 instance=ExtResource("2_ru4tf")]
-position = Vector2(657.5, -48)
-
 [node name="NoteArea2D" parent="ItemsContainer" unique_id=1536185203 instance=ExtResource("4_bbk5w")]
-position = Vector2(664, 321)
+position = Vector2(594, 328.5)
 
 [node name="RosterArea2D" parent="ItemsContainer" unique_id=2073143255 instance=ExtResource("5_6hbky")]
 position = Vector2(636, 95)
 
-[node name="DoorBody2D" parent="ItemsContainer" unique_id=760111414 instance=ExtResource("4_ejswk")]
+[node name="LockerArea2D" parent="ItemsContainer" unique_id=494770126 instance=ExtResource("5_o23kw")]
+position = Vector2(556.5, -62.5)
+locker_code = 204
+
+[node name="LockerArea2D2" parent="ItemsContainer" unique_id=478675428 instance=ExtResource("5_o23kw")]
+position = Vector2(396, -208.5)
+locker_code = 302
+
+[node name="LockerArea2D3" parent="ItemsContainer" unique_id=960255691 instance=ExtResource("5_o23kw")]
+position = Vector2(311, -208.5)
+locker_code = 301
+
+[node name="DoorArea2D" parent="ItemsContainer" unique_id=760111414 instance=ExtResource("4_ejswk")]
 position = Vector2(696, 313.5)
 
-[node name="Label" type="Label" parent="ItemsContainer" unique_id=263173069]
+[node name="FloorContainerLabels" type="Control" parent="ItemsContainer" unique_id=2088727887]
+layout_mode = 3
+anchors_preset = 0
 offset_left = 160.0
 offset_top = 258.5
 offset_right = 200.0
-offset_bottom = 303.5
+offset_bottom = 298.5
+
+[node name="Label" type="Label" parent="ItemsContainer/FloorContainerLabels" unique_id=263173069]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 45.0
 theme_override_font_sizes/font_size = 32
 text = "G"
 
-[node name="Label1" type="Label" parent="ItemsContainer" unique_id=1396121629]
-offset_left = 160.0
-offset_top = 58.5
-offset_right = 200.0
-offset_bottom = 103.5
+[node name="Label1" type="Label" parent="ItemsContainer/FloorContainerLabels" unique_id=1396121629]
+layout_mode = 0
+offset_top = -200.0
+offset_right = 40.0
+offset_bottom = -155.0
 theme_override_font_sizes/font_size = 32
 text = "1"
 
-[node name="Label2" type="Label" parent="ItemsContainer" unique_id=1104004978]
-offset_left = 160.0
-offset_top = -86.0
-offset_right = 200.0
-offset_bottom = -41.0
+[node name="Label2" type="Label" parent="ItemsContainer/FloorContainerLabels" unique_id=1104004978]
+layout_mode = 0
+offset_top = -344.5
+offset_right = 40.0
+offset_bottom = -299.5
 theme_override_font_sizes/font_size = 32
 text = "2"
 
-[node name="Label3" type="Label" parent="ItemsContainer" unique_id=225341202]
-offset_left = 160.0
-offset_top = -230.5
-offset_right = 200.0
-offset_bottom = -185.5
+[node name="Label3" type="Label" parent="ItemsContainer/FloorContainerLabels" unique_id=225341202]
+layout_mode = 0
+offset_top = -489.0
+offset_right = 40.0
+offset_bottom = -444.0
 theme_override_font_sizes/font_size = 32
 text = "3"
 
 [node name="PlatformsContainer" type="Node2D" parent="." unique_id=1619115011]
 
 [node name="PlatformBody2D" parent="PlatformsContainer" unique_id=608016200 instance=ExtResource("6_in4ui")]
-position = Vector2(80, 352)
-offset = Vector2(0, 400)
+position = Vector2(80, -128)
+offset = Vector2(0, -480)
 
 [node name="Area2D" type="Area2D" parent="PlatformsContainer" unique_id=179882731]
+position = Vector2(-1, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformsContainer/Area2D" unique_id=174462628]
 shape = SubResource("RectangleShape2D_4hp5e")

@@ -6,18 +6,21 @@ extends CanvasLayer
 @onready var timer_label: Label = $TimerLabel
 @onready var enter_label: Label = $EnterLabel
 @onready var popup: Popup = $Popup
-@onready var rich_text_label: RichTextLabel = $Popup/RichTextLabel
+@onready var popup_label: RichTextLabel = $Popup/RichTextLabel
+@onready var inventory: ColorRect = $Inventory
+@onready var item_img: RichTextLabel = $Inventory/RichTextLabel
 
 const WIDTH = 300
 const HEIGHT = 200
 var bg = StyleBoxFlat.new()
 
 func _ready() -> void:
-	enter_label.visible = false
 	popup.visible = false
+	inventory.visible = false
 	progress_bar.add_theme_stylebox_override("background", bg)
 
 	Event.level_change.connect(_on_level_change)
+	Event.inventory_change.connect(_on_inventory_change)
 
 func _process(_delta: float) -> void:
 	progress_bar.value = Event.energy
@@ -35,7 +38,7 @@ func toggle_popup(toggle: bool, title: String, text: String, dimension_scale: fl
 		popup.size = Vector2(WIDTH * dimension_scale, HEIGHT * dimension_scale)
 		popup.visible = true
 		popup.title = title
-		rich_text_label.text = text
+		popup_label.text = text
 
 func toggle_interact(text: String) -> void:
 	if text == "":
@@ -60,3 +63,10 @@ func _on_level_change(_lvl: int) -> void:
 	
 	await tween.finished
 	enter_label.visible = false
+
+func _on_inventory_change() -> void:
+	if Event.inventory == {}:
+		inventory.visible = false
+	else:
+		inventory.visible = true
+		item_img.text = "[img width=48]%s[/img]" % Event.inventory["source"]

@@ -33,12 +33,19 @@ var energy := 0.0
 var area_state = {
 	1: {
 		"spawn": Vector2(356.0,318.0),
-		"blue_keycard": false,
 	},
 	2: {
 		"spawn": Vector2(548.0,318.0)
 	}
 }
+
+signal inventory_change
+var inventory: Dictionary:
+	set(value):
+		inventory = value
+		inventory_change.emit()
+# format: { "source":"[img]link_to_img[/img]", "code":"X_XXX" }
+# code: k_ is keycard, t_ ticket
 
 func on_game_start() -> void:
 	timer = get_tree().create_timer(120.0)

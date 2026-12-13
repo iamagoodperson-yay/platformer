@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 	position.y = min(position.y, 340.0)
 
 func _process(delta: float) -> void:
-	var decay_rate = 20.0 if sprint and player_moving else -8
+	var decay_rate = 20.0 if sprint and player_moving else -8.0
 	
 	Event.energy -= decay_rate * delta
 	Event.energy = clamp(Event.energy, 0.0, 100.0)
