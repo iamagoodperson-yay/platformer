@@ -10,15 +10,21 @@ extends CanvasLayer
 
 const WIDTH = 300
 const HEIGHT = 200
+var bg = StyleBoxFlat.new()
 
 func _ready() -> void:
 	enter_label.visible = false
 	popup.visible = false
+	progress_bar.add_theme_stylebox_override("background", bg)
 
 	Event.level_change.connect(_on_level_change)
 
 func _process(_delta: float) -> void:
 	progress_bar.value = Event.energy
+	if Event.energy <= 0.0 and Input.is_action_pressed("sprint"):
+		bg.bg_color = Color("f00")
+	else:
+		bg.bg_color = Color("999")
 	area_label.text = Event.area_name
 	timer_label.text = "Train leaves in %d:%02d" % [floori(Event.time_left/60.0), floori(Event.time_left) % 60]
 

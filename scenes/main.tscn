@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://oc4olr3cwsr3" path="res://scripts/canvas_layer.gd" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://b1jn3i4e56ul1" path="res://scripts/debug_button.gd" id="2_sugp2"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0n700"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
 bg_color = Color(0.99607843, 0.9372549, 0.24705882, 1)
 
@@ -69,6 +71,7 @@ offset_left = 1045.0
 offset_top = 16.0
 offset_right = 1264.0
 offset_bottom = 43.0
+theme_override_styles/background = SubResource("StyleBoxFlat_0n700")
 theme_override_styles/fill = SubResource("StyleBoxFlat_0wfyh")
 value = 100.0
 show_percentage = false
@@ -78,7 +81,7 @@ offset_left = 979.0
 offset_top = 18.0
 offset_right = 1037.0
 offset_bottom = 41.0
-text = "Energy:"
+text = "Stamina:"
 vertical_alignment = 1
 
 [node name="InteractLabel" type="Label" parent="CanvasLayer" unique_id=709383475]

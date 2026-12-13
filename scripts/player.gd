@@ -6,21 +6,23 @@ extends CharacterBody2D
 const SPEED = 250.0
 const JUMP_VELOCITY = -800.0
 
-
 var has_energy: bool:
 	get:
 		return Event.energy > 0
-var player_moving := false
+var sprint : bool:
+	get:
+		return Input.is_action_pressed("sprint")
 
 var facing_left := false
 var time_scale := 1.0
+var player_moving:= false
 
 func _ready():
 	position = Event.area_state[Event.curr_level].spawn
 	add_to_group('player')
 
 func _physics_process(delta: float) -> void:
-	time_scale = 1.5 if has_energy else 1.0
+	time_scale = 1.5 if sprint and has_energy else 1.0
 	
 	var local_delta = delta * time_scale
 
@@ -39,17 +41,17 @@ func _physics_process(delta: float) -> void:
 		facing_left = direction < 0.0
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED * time_scale)
-	
-	player_moving = velocity != Vector2(0,0)
+
+	player_moving = velocity != Vector2.ZERO
 	sprite_2d.flip_h = facing_left
 	move_and_slide()
 	position.y = min(position.y, 340.0)
 
 func _process(delta: float) -> void:
-	var decay_rate = 10.0 if player_moving else 1.0
+	var decay_rate = 20.0 if sprint and player_moving else -8
 	
-	if Event.energy > 0:
-		Event.energy = maxf(0.0, Event.energy - decay_rate * delta)
+	Event.energy -= decay_rate * delta
+	Event.energy = clamp(Event.energy, 0.0, 100.0)
 
 func activate_zero_boost() -> void:
 	Event.energy = 100
