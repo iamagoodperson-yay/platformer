@@ -34,12 +34,19 @@ func _process(_delta: float) -> void:
 	else:
 		canvas_layer.toggle_interact("")
 
+func on_locker_card_chigau(locker_code: int, keycard_code: int) -> void:
+	canvas_layer.toggle_popup(
+		false,
+		"RETURN ERROR",
+		"Keycard does not belong to this locker! (Keycard code: %s)\nReturn it to its rightful place. (Locker %s)" % [locker_code, keycard_code]
+	)
+
 func _on_unlock(success: bool) -> void:
 	if success:
 		door_sprite.modulate.a = 0.2
 		door_collision.queue_free()
 	else:
-		canvas_layer.toggle_popup(false, "ERROR","Not your keycard, use your own keycard to unlock.")
+		canvas_layer.toggle_popup(false, "SWIPE ERROR","Not your keycard!\nUse your own keycard to unlock.")
 
 func _on_exit() -> void:
 	interact_label.visible = false

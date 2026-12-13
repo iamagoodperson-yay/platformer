@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var level_root: Node2D = $"../.."
+@onready var level_root: Node2D = $"../../.."
 @export var locker_code: int = 000
 
 var player_inside := false
@@ -30,7 +30,10 @@ func _on_body_exited(_body: Node2D) -> void:
 func _input(event: InputEvent) -> void:
 	if player_inside and event.is_action_pressed("interact"):
 		if Event.inventory.get("code") == code:
+			print("Returned %s" % code)
 			Event.inventory = {}
-		else:
+		elif not Event.inventory:
 			print("Got keycard %s" % code)
 			Event.inventory = obj
+		else:
+			level_root.on_locker_card_chigau(locker_code, int(Event.inventory.get("code").substr(2)))

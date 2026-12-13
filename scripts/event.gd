@@ -16,7 +16,7 @@ var area_name: String:
 				return ""
 
 var camera_top_dict = {
-	1: -100.0,
+	1: -184.0,
 	2: -56.0
 }
 var camera_top:
