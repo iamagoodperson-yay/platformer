@@ -20,8 +20,8 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player'):
-		print("hello")
 		on_train = true
 		level_root.on_train = true
+		Event.timer.stop()
 		label.queue_free()
 		area_2d.queue_free()

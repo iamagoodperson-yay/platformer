@@ -9,6 +9,7 @@ var enter_proximity := false
 const on_train = false
 
 func _ready() -> void:
+	Event.inventory = {}
 	Event.timer_timeout.connect(_on_timer_timeout)
 	exit_area_2d.exit.connect(_on_exit)
 

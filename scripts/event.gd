@@ -33,7 +33,7 @@ var camera_right:
 			_: return 32.0 * 20
 
 signal timer_timeout()
-var timer: SceneTreeTimer
+var timer: Timer
 var time_left: int:
 	get:
 		return floori(timer.time_left) + 1 if timer else 0
@@ -46,11 +46,10 @@ var area_state = {
 	},
 	2: { "spawn": Vector2(548.0,318.0) },
 	3: {
-		"spawn": Vector2(900.0,-100.0),
+		"spawn": Vector2(1034.0,318.0),
 		"unlock": false
 	}
 }
- # Vector2(1034.0,318.0),
 
 signal inventory_change
 var inventory: Dictionary:
@@ -76,6 +75,7 @@ var inv_code: String:
 			return inventory.get("code", "").substr(2)
 		else:
 			return ""
+var temp_inventory: Dictionary
 
 var station_names := [
 	"Machigawa North",
@@ -87,8 +87,13 @@ var station_names := [
 ]
 
 func on_game_start() -> void:
-	timer = get_tree().create_timer(120.0)
+	timer = Timer.new()
+	timer.wait_time = 180.0
+	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
+	
+	add_child(timer)
+	timer.start()
 
 func _on_timer_timeout() -> void:
 	timer_timeout.emit()

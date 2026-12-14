@@ -48,18 +48,31 @@ func _on_button_pressed() -> void:
 	_on_level_change(Event.curr_level)
 	Event.on_game_start()
 
-func _on_timer_timeout() -> void:
+func reset_helper() -> void:
 	remove_level_nodes()
 	reset = true
 	Event.curr_level = 1
 	start_screen.visible = true
-	canvas_layer.toggle_popup(false,"FAILED", "You missed the last train, and now you can't get home\nVery sad.")
 	canvas_layer.visible = false
+	Event.area_state = {
+		1: {
+			"spawn": Vector2(356.0,318.0),
+			"unlock": false
+		},
+		2: { "spawn": Vector2(548.0,318.0) },
+		3: {
+			"spawn": Vector2(1034.0,318.0),
+			"unlock": false
+		}
+	}
+
+func _on_timer_timeout() -> void:
+	reset_helper()
+	canvas_layer.toggle_popup(false,"FAILED", "You missed the last train, and now you can't get home\nVery sad.")
 
 func game_done() -> void:
-	remove_level_nodes()
-	reset = true
-	Event.curr_level = 1
-	start_screen.visible = true
-	canvas_layer.toggle_popup(false,"SUCCEED", "You catched the last train!\nVery happy.\n\n Thanks for playing!")
-	canvas_layer.visible = false
+	reset_helper()
+	if Event.inventory.get("code","") == "t_106":
+		canvas_layer.toggle_popup(false,"SUCCEED", "You caught the last train!\n You get off at your station, and go home to collapse into bed.\nVery happy.\n\n Thanks for playing!")
+	else:
+		canvas_layer.toggle_popup(false,"SUCCEED?", "You caught the last train...\nBut when you got to your station, the station staff told you that you bought the ticket to the [b]wrong station[/b].\nNow you are stuck with a fine of ¥10,000.\nVery sad.")

@@ -18,6 +18,8 @@ var on_train := false:
 			_on_on_train()
 
 func _ready() -> void:
+	if Event.temp_inventory:
+		Event.inventory = Event.temp_inventory
 	if Event.area_state[3]["unlock"]:
 		_on_unlock()
 	gate.unlock.connect(_on_unlock)
@@ -40,15 +42,17 @@ func _process(_delta: float) -> void:
 		canvas_layer.toggle_interact("")
 
 func on_enter() -> void:
+	Event.temp_inventory = Event.inventory
 	Event.curr_level -= 1
 
 func _on_unlock() -> void:
 	Event.area_state[3]["unlock"] = true
 	gate_lock.modulate.a = 0.2
-	gate_collision.queue_free()
+	if gate_collision:
+		gate_collision.queue_free()
 
 func _on_on_train() -> void:
-	pass
+	canvas_layer.visible = false
 
 func _on_exit() -> void:
 	interact_label.visible = false

@@ -13,8 +13,14 @@ var roster_proximity := false
 var locker_proximity := false
 var door_proximity := false
 
+const OBJ = {
+	"source": "res://images/keycard_blue.png",
+	"code": "k_302"
+}
+
 func _ready() -> void:
 	if Event.area_state[1]["unlock"]:
+		Event.inventory = OBJ
 		_on_unlock(true)
 	door.unlock.connect(_on_unlock)
 	exit_area_2d.exit.connect(_on_exit)
@@ -50,7 +56,8 @@ func _on_unlock(success: bool) -> void:
 	if success:
 		Event.area_state[1]["unlock"] = true
 		door_sprite.modulate.a = 0.2
-		door_collision.queue_free()
+		if door_collision:
+			door_collision.queue_free()
 	else:
 		canvas_layer.toggle_popup(false, "SWIPE ERROR","Not your keycard!\nUse your own keycard to unlock.")
 

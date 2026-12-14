@@ -5,14 +5,15 @@ extends Area2D
 
 var player_inside := false
 var code: String
-var obj: Dictionary
+var obj: Dictionary:
+	get:
+		return {
+			"source": "res://images/keycard_blue.png",
+			"code": code
+		}
 
 func _ready() -> void:
 	code = "k_%s" % str(locker_code)
-	obj = {
-		"source": "res://images/keycard_blue.png",
-		"code": code
-	}
 	$Label.text = str(locker_code)
 	
 	body_entered.connect(_on_body_entered)
