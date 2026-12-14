@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var platform_body_2d: Node2D = $"../PlatformBody2D"
+@onready var platform_body_2d: Node2D = $"../Platform"
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)

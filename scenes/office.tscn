@@ -178,7 +178,6 @@ position = Vector2(636, 95)
 
 [node name="DoorArea2D" parent="ItemsContainer" unique_id=760111414 instance=ExtResource("4_ejswk")]
 position = Vector2(696, 313.5)
-correct_code = "k_302"
 
 [node name="FloorContainerLabels" type="Control" parent="ItemsContainer" unique_id=2088727887]
 layout_mode = 3
@@ -221,7 +220,7 @@ text = "3"
 
 [node name="PlatformsContainer" type="Node2D" parent="." unique_id=1619115011]
 
-[node name="PlatformBody2D" parent="PlatformsContainer" unique_id=608016200 instance=ExtResource("6_in4ui")]
+[node name="Platform" parent="PlatformsContainer" unique_id=608016200 instance=ExtResource("6_in4ui")]
 position = Vector2(80, 352)
 offset = Vector2(0, 480)
 immediate_start = false

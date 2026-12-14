@@ -148,14 +148,14 @@ scale = Vector2(0.049999997, 0.049999997)
 
 [node name="PlatformsContainer" type="Node2D" parent="." unique_id=1286494095]
 
-[node name="PlatformBody2D" parent="PlatformsContainer" unique_id=272635014 instance=ExtResource("3_6ep0u")]
+[node name="Platform" parent="PlatformsContainer" unique_id=272635014 instance=ExtResource("3_6ep0u")]
 position = Vector2(432, 176)
 
-[node name="PlatformBody2D2" parent="PlatformsContainer" unique_id=608016200 instance=ExtResource("3_6ep0u")]
+[node name="Platform2" parent="PlatformsContainer" unique_id=608016200 instance=ExtResource("3_6ep0u")]
 position = Vector2(896, -32)
 offset = Vector2(-312, 0)
 
-[node name="PlatformBody2D3" parent="PlatformsContainer" unique_id=1963583668 instance=ExtResource("3_6ep0u")]
+[node name="Platform3" parent="PlatformsContainer" unique_id=1963583668 instance=ExtResource("3_6ep0u")]
 position = Vector2(144, -32)
 offset = Vector2(312, 0)
 

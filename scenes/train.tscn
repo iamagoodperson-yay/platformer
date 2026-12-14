@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://5y3vn5nwpu3a"]
+
+[ext_resource type="Script" uid="uid://r7wjoec812bp" path="res://scripts/train.gd" id="1_6b7q7"]
+[ext_resource type="Texture2D" uid="uid://bqjwrbgnbf5tn" path="res://icon.svg" id="2_muh0j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3t8h"]
+size = Vector2(70, 7)
+
+[node name="TrainPath2D" type="Node2D" unique_id=2125419564]
+script = ExtResource("1_6b7q7")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=490895838]
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=1161920091]
+scale = Vector2(1, 0.5)
+texture = ExtResource("2_muh0j")
+
+[node name="Label" type="Label" parent="AnimatableBody2D" unique_id=1847898732]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -11.5
+offset_right = 27.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 4
+text = "\"Train\""
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AnimatableBody2D" unique_id=914904356]
+polygon = PackedVector2Array(-64, 25, 60, 25, 60, -72, 64, -72, 64, 32, -64, 32)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1017784247]
+position = Vector2(0, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1414578219]
+shape = SubResource("RectangleShape2D_d3t8h")

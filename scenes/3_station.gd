@@ -8,9 +8,14 @@ extends Node2D
 @onready var canvas_layer: CanvasLayer = $"../../CanvasLayer"
 @onready var interact_label: Label = $"../../CanvasLayer/InteractLabel"
 
-var enter_proximity = false
-var ticket_proximity = false
-var gate_proximity = false
+var enter_proximity := false
+var ticket_proximity := false
+var gate_proximity := false
+var on_train := false:
+	set(value):
+		on_train = value
+		if on_train:
+			_on_on_train()
 
 func _ready() -> void:
 	if Event.area_state[3]["unlock"]:
@@ -41,6 +46,9 @@ func _on_unlock() -> void:
 	Event.area_state[3]["unlock"] = true
 	gate_lock.modulate.a = 0.2
 	gate_collision.queue_free()
+
+func _on_on_train() -> void:
+	pass
 
 func _on_exit() -> void:
 	interact_label.visible = false

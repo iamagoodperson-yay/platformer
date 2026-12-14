@@ -46,10 +46,11 @@ var area_state = {
 	},
 	2: { "spawn": Vector2(548.0,318.0) },
 	3: {
-		"spawn": Vector2(1034.0,318.0),
+		"spawn": Vector2(900.0,-100.0),
 		"unlock": false
 	}
 }
+ # Vector2(1034.0,318.0),
 
 signal inventory_change
 var inventory: Dictionary:

@@ -9,6 +9,9 @@ script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=849863881]
 texture = ExtResource("2_g2els")
+region_enabled = true
+region_rect = Rect2(0, 0, 485.56943, 1066)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1325587776]
-polygon = PackedVector2Array(-300, -524, -220, 525, 160, 525, 208, -524)
+position = Vector2(40, 20)
+polygon = PackedVector2Array(-300, -550, -220, 505, 160, 505, 220, -550)

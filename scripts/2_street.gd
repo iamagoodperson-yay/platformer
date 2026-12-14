@@ -5,7 +5,8 @@ extends Node2D
 @onready var canvas_layer: CanvasLayer = $"../../CanvasLayer"
 @onready var interact_label: Label = $"../../CanvasLayer/InteractLabel"
 
-var enter_proximity = false
+var enter_proximity := false
+const on_train = false
 
 func _ready() -> void:
 	Event.timer_timeout.connect(_on_timer_timeout)
