@@ -13,6 +13,8 @@ var ticket_proximity = false
 var gate_proximity = false
 
 func _ready() -> void:
+	if Event.area_state[3]["unlock"]:
+		_on_unlock()
 	gate.unlock.connect(_on_unlock)
 	exit_area_2d.exit.connect(_on_exit)
 	Event.timer_timeout.connect(_on_timer_timeout)
@@ -22,6 +24,13 @@ func _process(_delta: float) -> void:
 		canvas_layer.toggle_interact("Press [E] to go back to Street")
 		if Input.is_action_just_pressed("interact"):
 			on_enter()
+	elif ticket_proximity:
+		if Event.inventory:
+			canvas_layer.toggle_interact("Press [E] to refund ticket")
+		else:
+			canvas_layer.toggle_interact("Press [E] to buy ticket")
+	elif gate_proximity:
+		canvas_layer.toggle_interact("Press [E] to use ticket")
 	else:
 		canvas_layer.toggle_interact("")
 
@@ -29,6 +38,7 @@ func on_enter() -> void:
 	Event.curr_level -= 1
 
 func _on_unlock() -> void:
+	Event.area_state[3]["unlock"] = true
 	gate_lock.modulate.a = 0.2
 	gate_collision.queue_free()
 

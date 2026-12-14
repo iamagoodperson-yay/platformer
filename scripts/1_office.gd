@@ -14,6 +14,8 @@ var locker_proximity := false
 var door_proximity := false
 
 func _ready() -> void:
+	if Event.area_state[1]["unlock"]:
+		_on_unlock(true)
 	door.unlock.connect(_on_unlock)
 	exit_area_2d.exit.connect(_on_exit)
 	Event.timer_timeout.connect(_on_timer_timeout)
@@ -28,7 +30,10 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("interact"):
 			canvas_layer.toggle_popup(true, "Employee Roster","[img width=600]res://images/employee_roster.png[/img]", 2.0)
 	elif locker_proximity:
-		canvas_layer.toggle_interact("Press [E] to get keycard")
+		if Event.inventory:
+			canvas_layer.toggle_interact("Press [E] to return keycard")
+		else:
+			canvas_layer.toggle_interact("Press [E] to get keycard")
 	elif door_proximity:
 		canvas_layer.toggle_interact("Press [E] to swipe keycard")
 	else:
@@ -43,6 +48,7 @@ func on_locker_card_chigau(locker_code: int, keycard_code: int) -> void:
 
 func _on_unlock(success: bool) -> void:
 	if success:
+		Event.area_state[1]["unlock"] = true
 		door_sprite.modulate.a = 0.2
 		door_collision.queue_free()
 	else:

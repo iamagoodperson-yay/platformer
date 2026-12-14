@@ -36,4 +36,4 @@ func _input(event: InputEvent) -> void:
 			print("Got keycard %s" % code)
 			Event.inventory = obj
 		else:
-			level_root.on_locker_card_chigau(locker_code, int(Event.inventory.get("code").substr(2)))
+			level_root.on_locker_card_chigau(locker_code, int(Event.inv_code))

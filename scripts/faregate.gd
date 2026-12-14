@@ -20,5 +20,5 @@ func _on_body_exited(_body: Node2D) -> void:
 
 func _input(event: InputEvent) -> void:
 	if player_inside and event.is_action_pressed("interact"):
-		if Event.inventory.get("code","").substr(0,1) == "t":
+		if Event.inv_type == "Ticket":
 			unlock.emit()

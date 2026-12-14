@@ -87,9 +87,15 @@ func _on_inventory_img_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.is_pressed():
 			if event.button_index == 1:
+				var desc: String
+				if Event.inv_type == "Keycard":
+					desc = "%s\nCode: %s" % [Event.inv_type, Event.inv_code]
+				else:
+					var station_name = Event.station_names[int(Event.inv_code.substr(1))-1]
+					desc = "%s\nType: Adult\nTo: %s" % [Event.inv_type, station_name]
 				toggle_popup(
 					false, 
 					"Inventory", 
-					"[img width=300]%s[/img]\n\n%s\nCode: %s" % [Event.inventory["source"], Event.inv_type, Event.inv_code], 
+					"[img width=300]%s[/img]\n\n%s" % [Event.inventory["source"], desc],
 					1.5
 				)

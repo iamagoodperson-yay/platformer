@@ -151,6 +151,34 @@ position = Vector2(576.5, 134.5)
 position = Vector2(67, 113.5)
 script = ExtResource("5_7d7pg")
 
+[node name="BuyTicketPopup" type="Popup" parent="ItemsContainer/TicketArea2D" unique_id=1415270230]
+oversampling_override = 1.0
+title = "Buy Ticket"
+initial_position = 1
+size = Vector2i(450, 400)
+visible = true
+borderless = false
+max_size = Vector2i(450, 400)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ItemsContainer/TicketArea2D/BuyTicketPopup" unique_id=1913151217]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 993.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ItemsContainer/TicketArea2D/BuyTicketPopup/VBoxContainer" unique_id=969939857]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ItemsContainer/TicketArea2D/BuyTicketPopup/VBoxContainer" unique_id=206955955]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]REMINDER[/b]: Always check that you are going [b](home)[/b] to the correct station before buying the ticket.
+
+[i]Where is home? Maybe I can find out in the previous areas...[/i]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 3
+
 [node name="PlatformsContainer" type="Node2D" parent="." unique_id=1286494095]
 
 [node name="ExitArea2D" type="Area2D" parent="." unique_id=1960378700]
@@ -161,7 +189,7 @@ script = ExtResource("3_7rhj6")
 shape = SubResource("RectangleShape2D_d3t8h")
 
 [node name="EnterArea2D" type="Area2D" parent="." unique_id=1605594684]
-position = Vector2(797, 317)
+position = Vector2(1034, 318.5)
 script = ExtResource("4_k7fqp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnterArea2D" unique_id=1798448879]
@@ -177,7 +205,7 @@ tile_set = SubResource("TileSet_d3t8h")
 
 [node name="Player" parent="." unique_id=58568063 instance=ExtResource("8_50jjw")]
 unique_name_in_owner = true
-position = Vector2(796.5, 316)
+position = Vector2(1034, 318.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=519888160]
 script = ExtResource("9_ifi5i")

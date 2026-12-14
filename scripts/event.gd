@@ -29,7 +29,7 @@ var camera_right:
 		match curr_level:
 			1: return 32.0 * 24
 			2: return 32.0 * 47
-			3: return 32.0 * 55
+			3: return 32.0 * 48
 			_: return 32.0 * 20
 
 signal timer_timeout()
@@ -40,9 +40,15 @@ var time_left: int:
 
 var energy := 0.0
 var area_state = {
-	1: { "spawn": Vector2(356.0,318.0) },
+	1: {
+		"spawn": Vector2(356.0,318.0),
+		"unlock": false
+	},
 	2: { "spawn": Vector2(548.0,318.0) },
-	3: { "spawn": Vector2(797.0,318.0) }
+	3: {
+		"spawn": Vector2(1034.0,318.0),
+		"unlock": false
+	}
 }
 
 signal inventory_change
@@ -69,6 +75,15 @@ var inv_code: String:
 			return inventory.get("code", "").substr(2)
 		else:
 			return ""
+
+var station_names := [
+	"Machigawa North",
+	"Kita-enoshima",
+	"Machigawa Riverbank",
+	"Machigawa Central",
+	"Yamayama Hill",
+	"Machigawa South"
+]
 
 func on_game_start() -> void:
 	timer = get_tree().create_timer(120.0)
