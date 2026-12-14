@@ -2,7 +2,7 @@ extends Camera2D
 
 @onready var level_root: Node2D = $".."
 @onready var player: CharacterBody2D = %Player
-@onready var train_body: Node2D = $"../ItemsContainer/Train/AnimatableBody2D"
+@onready var train_body: Node2D = get_node_or_null("../ItemsContainer/Train/AnimatableBody2D")
 
 const KP = 30.0
 const KD = 15.0

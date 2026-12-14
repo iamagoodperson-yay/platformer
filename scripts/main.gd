@@ -43,6 +43,8 @@ func _on_level_change(level: int) -> void:
 
 func _on_button_pressed() -> void:
 	Event.curr_level = 1
+	Event.energy = 0.0
+	Event.inventory = {}
 	start_screen.visible = false
 	canvas_layer.visible = true
 	_on_level_change(Event.curr_level)

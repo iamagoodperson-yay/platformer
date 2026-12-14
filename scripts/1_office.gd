@@ -62,6 +62,9 @@ func _on_unlock(success: bool) -> void:
 		canvas_layer.toggle_popup(false, "SWIPE ERROR","Not your keycard!\nUse your own keycard to unlock.")
 
 func _on_exit() -> void:
+	call_deferred("_advance_level")
+
+func _advance_level() -> void:
 	interact_label.visible = false
 	Event.area_state[1].spawn.x = 678.0
 	Event.curr_level += 1

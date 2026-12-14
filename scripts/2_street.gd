@@ -24,7 +24,11 @@ func _process(_delta: float) -> void:
 func on_enter() -> void:
 	Event.curr_level -= 1
 
+
 func _on_exit() -> void:
+	call_deferred("_advance_level")
+
+func _advance_level() -> void:
 	interact_label.visible = false
 	Event.curr_level += 1
 

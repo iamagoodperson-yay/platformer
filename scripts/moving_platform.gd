@@ -18,7 +18,7 @@ func start_tween():
 	var start_pos = animatable.position
 	var end_pos = start_pos + Vector2(offset.x, -offset.y)
 	
-	var tween = get_tree().create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	var tween = get_tree().create_tween().bind_node(self).set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_loops().set_parallel(false)
 	tween.tween_property(animatable, "position", end_pos, duration / 2)
 	tween.tween_property(animatable, "position", start_pos, duration / 2)

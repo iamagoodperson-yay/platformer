@@ -55,6 +55,9 @@ func _on_on_train() -> void:
 	canvas_layer.visible = false
 
 func _on_exit() -> void:
+	call_deferred("_advance_level")
+
+func _advance_level() -> void:
 	interact_label.visible = false
 	Event.curr_level += 1
 
