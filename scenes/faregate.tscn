@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://caxikv6yv2qwr"]
+
+[ext_resource type="Script" uid="uid://cwghbwqefhp61" path="res://scripts/faregate.gd" id="1_rwr2s"]
+[ext_resource type="Texture2D" uid="uid://c3jaj8uudii4m" path="res://images/faregate.png" id="2_b8ofk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wruke"]
+size = Vector2(140.0001, 2690.0015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o23kw"]
+size = Vector2(2000.0004, 1020.0002)
+
+[node name="GateArea2D" type="Area2D" unique_id=1819264592]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_rwr2s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=515144868]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2045205596]
+position = Vector2(0, -835)
+scale = Vector2(0.99999917, 0.99999917)
+shape = SubResource("RectangleShape2D_wruke")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2120832125]
+position = Vector2(9.918207e-05, 6.7353234e-05)
+scale = Vector2(0.9999995, 0.9999995)
+shape = SubResource("RectangleShape2D_o23kw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2103367517]
+position = Vector2(0, -1.9268953e-12)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_b8ofk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1618627592]
+offset_left = -60.000008
+offset_top = -299.99997
+offset_right = 59.99996
+offset_bottom = 279.99997
+color = Color(0, 0, 0, 1)

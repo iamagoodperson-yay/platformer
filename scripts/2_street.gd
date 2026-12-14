@@ -1,9 +1,9 @@
 extends Node2D
 
-@onready var player: CharacterBody2D = %Player
+@onready var exit_area_2d: Area2D = $ExitArea2D
+
 @onready var canvas_layer: CanvasLayer = $"../../CanvasLayer"
 @onready var interact_label: Label = $"../../CanvasLayer/InteractLabel"
-@onready var exit_area_2d: Area2D = $ExitArea2D
 
 var enter_proximity = false
 

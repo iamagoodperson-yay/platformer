@@ -12,10 +12,11 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player') and Event.inventory:
 		player_inside = true
-		level_root.door_proximity= true
+		level_root.door_proximity = true
 
 func _on_body_exited(_body: Node2D) -> void:
 	player_inside = false
+	level_root.door_proximity = false
 
 func _input(event: InputEvent) -> void:
 	if player_inside and event.is_action_pressed("interact"):

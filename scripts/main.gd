@@ -6,6 +6,7 @@ extends Node
 
 const office_scene = preload("res://scenes/office.tscn")
 const street_scene = preload("res://scenes/street.tscn")
+const station_scene = preload("res://scenes/station.tscn")
 var lvl_node: Node2D
 
 var reset = false
@@ -34,6 +35,10 @@ func _on_level_change(level: int) -> void:
 			lvl_node = street_scene.instantiate()
 			level_container.add_child(lvl_node)
 		3:
+			remove_level_nodes()
+			lvl_node = station_scene.instantiate()
+			level_container.add_child(lvl_node)
+		4:
 			game_done()  
 
 func _on_button_pressed() -> void:

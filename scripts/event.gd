@@ -12,16 +12,25 @@ var area_name: String:
 				return "Office"
 			2:
 				return "Street"
+			3:
+				return "Station"
 			_:
 				return ""
 
-var camera_top_dict = {
-	1: -184.0,
-	2: -56.0
-}
 var camera_top:
 	get:
-		return camera_top_dict[curr_level]
+		match curr_level:
+			1: return -184.0
+			2: return -56.0
+			3: return 0
+			_: return 0
+var camera_right:
+	get:
+		match curr_level:
+			1: return 32.0 * 24
+			2: return 32.0 * 47
+			3: return 32.0 * 55
+			_: return 32.0 * 20
 
 signal timer_timeout()
 var timer: SceneTreeTimer
@@ -31,12 +40,9 @@ var time_left: int:
 
 var energy := 0.0
 var area_state = {
-	1: {
-		"spawn": Vector2(356.0,318.0),
-	},
-	2: {
-		"spawn": Vector2(548.0,318.0)
-	}
+	1: { "spawn": Vector2(356.0,318.0) },
+	2: { "spawn": Vector2(548.0,318.0) },
+	3: { "spawn": Vector2(797.0,318.0) }
 }
 
 signal inventory_change

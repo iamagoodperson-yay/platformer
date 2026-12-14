@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://eaeni2e4rjr0"]
+
+[ext_resource type="Script" uid="uid://b7jau8wkal2yp" path="res://scripts/locker.gd" id="1_dpvwh"]
+[ext_resource type="Texture2D" uid="uid://btl4mucnm26lr" path="res://scripts/ticket_machine.png" id="2_7v6km"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3t8h"]
+size = Vector2(920.0002, 1840.0004)
+
+[node name="TicketArea2D" type="Area2D" unique_id=2073143255]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_dpvwh")
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="." unique_id=141098323]
+position = Vector2(-9.536741e-06, -1.9073483e-05)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_d3t8h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1479496568]
+texture = ExtResource("2_7v6km")
+
+[node name="Label" type="Label" parent="." unique_id=354294649]
+offset_left = -305.0
+offset_top = -820.0
+offset_right = 305.0
+offset_bottom = -601.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 160
+text = "TICKETS"
